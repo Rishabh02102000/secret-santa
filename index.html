@@ -21,7 +21,6 @@
             padding: 10px; position: relative;
         }
 
-        /* ---------- CSS SNOWFALL ---------- */
         #snowContainer { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
         .snow-dot {
             position: absolute; top: -12px; border-radius: 50%;
@@ -36,7 +35,6 @@
             100% { transform: translateY(105vh) translateX(28px); opacity: 0; }
         }
 
-        /* ---------- MAIN CARD ---------- */
         .container {
             max-width: 920px; width: 100%;
             background: rgba(8, 26, 17, 0.84);
@@ -48,9 +46,6 @@
             position: relative; z-index: 10;
         }
 
-        /* ============================================================
-           CHRISTMAS BANNER
-           ============================================================ */
         .banner {
             position: relative; margin: 0 -14px 16px; height: 185px;
             border-radius: 36px 36px 0 0;
@@ -119,9 +114,6 @@
             100% { transform: translateY(200px); opacity: 0; }
         }
 
-        /* ============================================================
-           USER SELECTOR + DEVICE LOCK
-           ============================================================ */
         .who-are-you {
             display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
             margin: 0 auto 12px; padding: 8px 14px;
@@ -150,9 +142,6 @@
         }
         .device-lock-banner.visible { display: block; }
 
-        /* ============================================================
-           CHRISTMAS-THEMED BOWL STAGE — BIG BOWL, SMALL CHITS
-           ============================================================ */
         .bowl-stage {
             position: relative;
             width: 100%;
@@ -210,7 +199,6 @@
             z-index: 1; pointer-events: none;
         }
 
-        /* BIGGER BOWL SVG BACKDROP */
         .bowl-svg-bg {
             position: absolute;
             bottom: 2px; left: 50%; transform: translateX(-50%);
@@ -226,7 +214,6 @@
             z-index: 4;
         }
 
-        /* ---------- SMALLER PASTEL PAPER PACKET CHIT ---------- */
         .chit {
             position: absolute;
             width: 54px;
@@ -257,7 +244,6 @@
             100% { transform: translate(-50%, -50%) translateY(-3px) rotate(calc(var(--rot, 0deg) + 1.6deg)); }
         }
 
-        /* Folded cross-envelope badge */
         .chit.folded::after {
             content: ""; position: absolute; width: 22px; height: 16px;
             background: #fffdf7; border: 1.5px solid #8b6f5c; border-radius: 3px;
@@ -289,7 +275,6 @@
         }
         .chit.eliminated::after { opacity: 0; }
 
-        /* ---------- SHUFFLE JUMP ANIMATION ---------- */
         .chit.shuffling {
             z-index: 8 !important;
             animation: none !important;
@@ -306,9 +291,6 @@
             100% { margin-top: 0px; }
         }
 
-        /* ============================================================
-           PERSONAL RESULT VIEW
-           ============================================================ */
         #resultView {
             display: none; width: 100%; max-width: 580px;
             margin: 4px auto 12px; padding: 16px 12px 20px;
@@ -349,9 +331,6 @@
             100% { transform: scale(1) translateY(0); opacity: 1; }
         }
 
-        /* ============================================================
-           POPUP OVERLAY (6 CHITS POP OUT)
-           ============================================================ */
         #popupLayer {
             position: fixed; inset: 0; pointer-events: none; z-index: 9999;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -401,7 +380,6 @@
             border-color: #ffe680;
         }
 
-        /* ---------- OK BUTTON ---------- */
         #okBtn {
             background: linear-gradient(180deg, #32d675, #1f9d55);
             color: #052210; font-family: 'Quicksand', sans-serif; font-weight: 800;
@@ -414,14 +392,12 @@
         #okBtn.visible { display: inline-block; animation: okPop 0.4s cubic-bezier(0.34,1.56,0.64,1); }
         @keyframes okPop { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
-        /* ---------- CONFETTI ---------- */
         .confetti-piece { position: absolute; pointer-events: none; z-index: 6; animation: confettiPop 0.82s ease-out forwards; }
         @keyframes confettiPop {
             0% { transform: translate(0,0) rotate(0deg) scale(1); opacity: 1; }
             100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.3); opacity: 0; }
         }
 
-        /* ---------- CONTROLS ---------- */
         .controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 12px 0 6px; }
         button.main-btn {
             background: linear-gradient(180deg, #e6b830, #b8860b); border: 2px solid #ffd966;
@@ -490,7 +466,6 @@
     <div id="snowContainer"></div>
 
     <div class="container">
-        <!-- ================= BANNER ================= -->
         <header class="banner" id="banner">
             <div class="banner-star">
                 <svg viewBox="0 0 60 60" fill="none">
@@ -592,9 +567,6 @@
             <span class="who-msg" id="whoMsg">Pick your name first</span>
         </div>
 
-        <!-- ============================================================
-             CHRISTMAS-THEMED BOWL STAGE — BIG BOWL, SMALL CHITS
-             ============================================================ -->
         <div class="bowl-stage" id="bowlStage">
             <div class="stage-stars"></div>
             <div class="stage-corner-tl"></div>
@@ -603,7 +575,6 @@
             <div class="stage-corner-br"></div>
             <div class="stage-snowbase"></div>
 
-            <!-- BIGGER CUTE BOWL -->
             <div class="bowl-svg-bg">
                 <svg viewBox="0 0 420 220" fill="none">
                     <ellipse cx="210" cy="204" rx="176" ry="17" fill="rgba(0,0,0,0.45)"/>
@@ -614,18 +585,15 @@
                     <circle cx="60" cy="106" r="3" fill="#a7e8bd"/>
                     <circle cx="360" cy="102" r="3" fill="#cdb4db"/>
 
-                    <!-- Bowl back rim -->
                     <ellipse cx="210" cy="92" rx="168" ry="36" fill="#9fe2ec" stroke="#5fb8c9" stroke-width="3.5"/>
                     <ellipse cx="210" cy="94" rx="152" ry="28" fill="#2f6a7b"/>
 
-                    <!-- Bowl body (bigger) -->
                     <path d="M42,94 C50,176 122,214 210,214 C298,214 370,176 378,94 C356,118 286,130 210,130 C134,130 64,118 42,94 Z"
                           fill="url(#bowlGrad)" stroke="#4aa7b8" stroke-width="4"/>
                     <path d="M58,98 C82,116 142,126 210,126 C278,126 338,116 362,98"
                           stroke="#bff2f7" stroke-width="3.2" stroke-linecap="round" opacity="0.8"/>
                     <path d="M148,204 Q210,222 272,204" stroke="#3f8c9c" stroke-width="9" stroke-linecap="round"/>
 
-                    <!-- Cute face on bowl -->
                     <ellipse cx="160" cy="170" rx="15" ry="9" fill="#ff9eb5" opacity="0.75"/>
                     <ellipse cx="260" cy="170" rx="15" ry="9" fill="#ff9eb5" opacity="0.75"/>
                     <circle cx="178" cy="155" r="6" fill="#17352f"/>
@@ -648,11 +616,9 @@
                 </svg>
             </div>
 
-            <!-- Small chits inside big bowl -->
             <div class="chits-grid" id="chitsGrid"></div>
         </div>
 
-        <!-- PERSONAL RESULT VIEW -->
         <div id="resultView">
             <div class="result-title">Your 6 Revealed Chits</div>
             <div class="result-subtitle" id="resultSubtitle"></div>
@@ -691,10 +657,17 @@
 
             const NAMES = ['Shuchita', 'Rajat', 'Archana', 'Rishabh', 'Vaishnavi', 'Ankur', 'Sabal'];
 
-            const STORAGE_PICKED_KEY = 'secret_santa_picked_v5';
-            const STORAGE_DEVICE_KEY = 'secret_santa_device_user_v5';
+            /* ============================================================
+               SHARED ONLINE STATE (JSONBin.io)
+               Bin JSON structure: { "picked": { "Name": true, ... } }
+               ============================================================ */
+            const JSONBIN_BIN_ID  = '6b2d592a27a63f3294d879c5';
+            const JSONBIN_API_KEY = '$2a$10$4IP3GR9oWSMhYmYSDhqTw.wxeLCi.LRqsCAOOMwmRaOYjM98.Zpwa';
 
-            let pickedMap = {};
+            const STORAGE_PICKED_KEY = 'secret_santa_picked_v6';
+            const STORAGE_DEVICE_KEY = 'secret_santa_device_user_v6';
+
+            let pickedMap = {}; // { "Rajat": true }
 
             function loadPickedLocal() {
                 try {
@@ -704,6 +677,40 @@
             }
             function savePickedLocal() {
                 try { localStorage.setItem(STORAGE_PICKED_KEY, JSON.stringify(pickedMap)); } catch (e) {}
+            }
+
+            async function loadPickedRemote() {
+                try {
+                    const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`, {
+                        headers: { 'X-Master-Key': JSONBIN_API_KEY }
+                    });
+                    const data = await res.json();
+                    if (data && data.record && data.record.picked && typeof data.record.picked === 'object') {
+                        pickedMap = { ...data.record.picked };
+                        savePickedLocal();
+                        return true;
+                    }
+                } catch (e) {
+                    console.warn('JSONBin load failed, using local cache', e);
+                    loadPickedLocal();
+                }
+                return false;
+            }
+
+            async function savePickedRemote() {
+                savePickedLocal();
+                try {
+                    await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-Master-Key': JSONBIN_API_KEY
+                        },
+                        body: JSON.stringify({ picked: pickedMap })
+                    });
+                } catch (e) {
+                    console.warn('JSONBin save failed', e);
+                }
             }
 
             function getDeviceUser() {
@@ -742,7 +749,6 @@
                 });
             }
 
-            /* 16 visible small chits inside the big bowl */
             function generateVisibleChits(excludedName) {
                 const namesToUse = NAMES.filter(n => n !== excludedName);
                 const allPossible = [];
@@ -780,7 +786,6 @@
                 return `rgb(${r}, ${g}, ${b})`;
             }
 
-            /* Scatter smaller chits inside the BIG bowl mouth */
             function scatterChitsInsideBowl() {
                 const stageRect = bowlStage.getBoundingClientRect();
                 const stageW = stageRect.width;
@@ -969,9 +974,33 @@
                 });
             }
 
-            /* ============================================================
-               SHUFFLE WITH JUMP & LAND INSIDE BOWL
-               ============================================================ */
+            /* Check remote state & refresh UI if something changed elsewhere */
+            async function pollRemoteSync() {
+                if (pickInProgress || isShuffling) return;
+                const before = alreadyPicked.size;
+                const ok = await loadPickedRemote();
+                if (ok) {
+                    syncAlreadyPickedFromMap();
+                    refreshSelectOptions();
+                    updatePickedTracker();
+                    updateRemainingInfo();
+                    if (alreadyPicked.size !== before && !getDeviceUser()) {
+                        // re-render bowl so newly eliminated names reflect
+                        if (myName) {
+                            renderChits();
+                        } else {
+                            renderChits();
+                        }
+                        // If the currently selected name was just picked by someone else, lock button
+                        if (myName && alreadyPicked.has(myName)) {
+                            whoMsg.textContent = `${myName} has already picked on another device.`;
+                            whoMsg.style.color = '#ff6b6b';
+                            pickBtn.disabled = true;
+                        }
+                    }
+                }
+            }
+
             async function shuffleChits() {
                 if (getDeviceUser() || isShuffling || pickInProgress) return;
                 isShuffling = true;
@@ -1039,9 +1068,6 @@
                 }
             }
 
-            /* ============================================================
-               PICK FLOW — excludes own name, pops 6 chits
-               ============================================================ */
             async function pick() {
                 if (pickInProgress || isShuffling) return;
 
@@ -1058,9 +1084,20 @@
                     myNameSelect.focus();
                     return;
                 }
+
+                // Re-fetch latest state from JSONBin before allowing pick
+                pickInProgress = true;
+                pickBtn.disabled = true;
+                await loadPickedRemote();
+                syncAlreadyPickedFromMap();
+                refreshSelectOptions();
+                updatePickedTracker();
+                updateRemainingInfo();
+
                 if (alreadyPicked.has(myName)) {
-                    whoMsg.textContent = `${myName} has already picked. No repeats.`;
+                    whoMsg.textContent = `${myName} has already picked on another device.`;
                     whoMsg.style.color = '#ff6b6b';
+                    pickInProgress = false;
                     pickBtn.disabled = true;
                     return;
                 }
@@ -1075,14 +1112,13 @@
                 if (activeByColor.some(arr => arr.length === 0)) {
                     whoMsg.textContent = 'No valid chits left for you to pick';
                     whoMsg.style.color = '#ff6b6b';
+                    pickInProgress = false;
+                    pickBtn.disabled = true;
                     return;
                 }
 
-                pickInProgress = true;
-                pickBtn.disabled = true;
                 shuffleBtn.disabled = true;
                 myNameSelect.disabled = true;
-
                 setDeviceUser(myName);
 
                 const shuffledColorIndices = shuffleArray([0,1,2,3,4,5,6]).slice(0, 6);
@@ -1129,7 +1165,7 @@
 
                 alreadyPicked.add(myName);
                 pickedMap[myName] = true;
-                savePickedLocal();
+                await savePickedRemote();
 
                 showPersonalResult(picked, myName);
                 applyDeviceLock();
@@ -1205,8 +1241,8 @@
                 });
             }
 
-            function init() {
-                loadPickedLocal();
+            async function init() {
+                await loadPickedRemote();
                 syncAlreadyPickedFromMap();
 
                 populateSelect();
@@ -1226,6 +1262,13 @@
                     applyDeviceLock();
                     bowlStage.style.display = 'none';
                 }
+
+                // Auto-sync every 4 seconds + on focus
+                setInterval(pollRemoteSync, 4000);
+                window.addEventListener('focus', pollRemoteSync);
+                document.addEventListener('visibilitychange', () => {
+                    if (!document.hidden) pollRemoteSync();
+                });
 
                 window.addEventListener('resize', () => {
                     if (chits.length && !getDeviceUser()) {
