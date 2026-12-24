@@ -11,18 +11,14 @@
         html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
         body {
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
             font-family: 'Quicksand', sans-serif;
-            background-color: #071712;
+            background-color: #06140f;
             background-image:
-                radial-gradient(circle at 12% 15%, rgba(46, 139, 87, 0.28) 0%, transparent 42%),
-                radial-gradient(circle at 88% 85%, rgba(178, 34, 34, 0.28) 0%, transparent 42%),
-                radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.06) 0%, transparent 60%);
-            padding: 12px;
-            position: relative;
+                radial-gradient(circle at 15% 15%, rgba(46, 139, 87, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(178, 34, 34, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.07) 0%, transparent 60%);
+            padding: 10px; position: relative;
         }
 
         /* ---------- CSS SNOWFALL ---------- */
@@ -37,31 +33,31 @@
             0% { transform: translateY(-10px) translateX(0); opacity: 0; }
             12% { opacity: 0.95; }
             88% { opacity: 0.95; }
-            100% { transform: translateY(105vh) translateX(35px); opacity: 0; }
+            100% { transform: translateY(105vh) translateX(28px); opacity: 0; }
         }
 
         /* ---------- MAIN CARD ---------- */
         .container {
-            max-width: 1020px; width: 100%;
-            background: rgba(10, 30, 20, 0.74);
+            max-width: 920px; width: 100%;
+            background: rgba(8, 26, 17, 0.84);
             backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-            border-radius: 42px 42px 28px 28px;
-            padding: 0 16px 32px;
-            box-shadow: 0 22px 48px rgba(0,0,0,0.88), 0 0 0 2px #2d5a3b, 0 0 0 5px #0b2214;
+            border-radius: 38px 38px 26px 26px;
+            padding: 0 14px 26px;
+            box-shadow: 0 22px 48px rgba(0,0,0,0.9), 0 0 0 2px #2d5a3b, 0 0 0 5px #091d11;
             border: 2px solid #d4af37;
             position: relative; z-index: 10;
         }
 
         /* ============================================================
-           SVG CHRISTMAS BANNER
+           CHRISTMAS BANNER
            ============================================================ */
         .banner {
-            position: relative; margin: 0 -16px 20px; height: 220px;
-            border-radius: 40px 40px 0 0;
+            position: relative; margin: 0 -14px 16px; height: 185px;
+            border-radius: 36px 36px 0 0;
             background:
                 radial-gradient(circle at 50% 15%, rgba(255, 235, 160, 0.30) 0%, transparent 50%),
-                radial-gradient(circle at 15% 85%, rgba(200, 30, 30, 0.48) 0%, transparent 50%),
-                radial-gradient(circle at 85% 85%, rgba(30, 130, 70, 0.48) 0%, transparent 50%),
+                radial-gradient(circle at 15% 85%, rgba(200, 30, 30, 0.50) 0%, transparent 50%),
+                radial-gradient(circle at 85% 85%, rgba(30, 130, 70, 0.50) 0%, transparent 50%),
                 linear-gradient(165deg, #4a0404 0%, #8b0000 28%, #154d1b 72%, #0a2e10 100%);
             box-shadow: inset 0 -10px 25px rgba(0,0,0,0.65), inset 0 6px 16px rgba(255,255,255,0.12), 0 10px 24px rgba(0,0,0,0.65);
             overflow: hidden; text-align: center;
@@ -84,8 +80,8 @@
         @keyframes twinkleStars { from { opacity: 0.35; } to { opacity: 0.75; } }
 
         .banner-star {
-            position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
-            width: 48px; height: 48px; z-index: 6;
+            position: absolute; top: -4px; left: 50%; transform: translateX(-50%);
+            width: 38px; height: 38px; z-index: 6;
             animation: starPulse 1.8s infinite alternate ease-in-out; pointer-events: none;
         }
         .banner-star svg { width: 100%; height: 100%; filter: drop-shadow(0 0 10px #ffd966) drop-shadow(0 0 22px #ff9900); }
@@ -97,19 +93,18 @@
         .banner h1 {
             position: relative; z-index: 6;
             font-family: 'Mountains of Christmas', cursive;
-            font-size: 2.85rem; color: #fffbe8; margin: 40px 0 0;
+            font-size: 2.45rem; color: #fffbe8; margin: 32px 0 0;
             letter-spacing: 4px; font-weight: 700;
             text-shadow: 0 0 10px #ffd966, 0 2px 0 #7a0a0a, 0 4px 0 #4d0404, 0 6px 14px rgba(0,0,0,0.85);
         }
         .banner-sub {
-            position: relative; z-index: 6; display: inline-block; margin-top: 8px;
-            padding: 5px 20px; border-radius: 40px; background: rgba(0,0,0,0.42);
+            position: relative; z-index: 6; display: inline-block; margin-top: 6px;
+            padding: 4px 16px; border-radius: 40px; background: rgba(0,0,0,0.45);
             border: 1.5px solid rgba(255,215,0,0.7);
-            box-shadow: inset 0 2px 5px rgba(255,255,255,0.12), 0 4px 10px rgba(0,0,0,0.5);
         }
-        .banner-sub span { color: #ffeeb0; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.8px; }
+        .banner-sub span { color: #ffeeb0; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.6px; }
 
-        .banner-scene { position: absolute; bottom: 0; left: 0; width: 100%; height: 152px; z-index: 3; pointer-events: none; }
+        .banner-scene { position: absolute; bottom: 0; left: 0; width: 100%; height: 128px; z-index: 3; pointer-events: none; }
         .banner-scene svg { width: 100%; height: 100%; display: block; }
 
         .banner-flake {
@@ -121,7 +116,7 @@
             0% { transform: translateY(-20px); opacity: 0; }
             15% { opacity: 0.9; }
             85% { opacity: 0.9; }
-            100% { transform: translateY(230px); opacity: 0; }
+            100% { transform: translateY(200px); opacity: 0; }
         }
 
         /* ============================================================
@@ -129,143 +124,198 @@
            ============================================================ */
         .who-are-you {
             display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
-            margin: 0 auto 14px; padding: 10px 16px;
-            background: rgba(36, 78, 48, 0.65); border: 2px solid #d4af37; border-radius: 50px;
-            box-shadow: 0 5px 0 #0c2214, inset 0 0 15px rgba(255,215,0,0.15);
-            max-width: 680px;
+            margin: 0 auto 12px; padding: 8px 14px;
+            background: rgba(36, 78, 48, 0.72); border: 2px solid #d4af37; border-radius: 50px;
+            box-shadow: 0 4px 0 #0c2214, inset 0 0 14px rgba(255,215,0,0.15);
+            max-width: 620px;
         }
-        .who-are-you label { color: #f8f0d5; font-weight: 800; font-size: 1rem; white-space: nowrap; }
+        .who-are-you label { color: #f8f0d5; font-weight: 800; font-size: 0.92rem; white-space: nowrap; }
         #myNameSelect {
-            font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 1rem;
-            padding: 10px 16px; border-radius: 35px; border: 2px solid #ffd966;
+            font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 0.92rem;
+            padding: 8px 14px; border-radius: 35px; border: 2px solid #ffd966;
             background: #fdf6e3; color: #2f1f0f; cursor: pointer; outline: none;
-            box-shadow: 0 4px 0 #6b4e1a; min-width: 170px; min-height: 44px;
+            box-shadow: 0 4px 0 #6b4e1a; min-width: 155px; min-height: 40px;
         }
         #myNameSelect:disabled { opacity: 0.6; cursor: not-allowed; }
         .who-msg {
-            color: #ffd966; font-weight: 700; font-size: 0.9rem;
-            background: rgba(0,0,0,0.42); padding: 6px 14px; border-radius: 30px; white-space: nowrap;
+            color: #ffd966; font-weight: 700; font-size: 0.82rem;
+            background: rgba(0,0,0,0.45); padding: 5px 12px; border-radius: 30px; white-space: nowrap;
         }
 
         .device-lock-banner {
-            display: none; margin: 0 auto 14px; padding: 10px 18px;
-            background: rgba(178, 34, 34, 0.25); border: 1.5px solid #ff6b6b; border-radius: 40px;
-            color: #ffd6d6; font-weight: 700; font-size: 0.92rem; text-align: center;
-            max-width: 680px; box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+            display: none; margin: 0 auto 12px; padding: 8px 16px;
+            background: rgba(178, 34, 34, 0.3); border: 1.5px solid #ff6b6b; border-radius: 40px;
+            color: #ffd6d6; font-weight: 700; font-size: 0.86rem; text-align: center;
+            max-width: 620px;
         }
         .device-lock-banner.visible { display: block; }
 
         /* ============================================================
-           GLASS BOWL & CHITS
+           CHRISTMAS-THEMED BOWL STAGE — BIG BOWL, SMALL CHITS
            ============================================================ */
-        .glass-bowl {
-            position: relative; width: 100%; height: 440px; margin: 8px auto 20px;
-            border-radius: 0 0 45% 45% / 0 0 28% 28%;
-            background:
-                radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.03) 45%, transparent 70%),
-                radial-gradient(ellipse at 50% 110%, rgba(255,255,255,0.15) 0%, transparent 60%),
-                linear-gradient(180deg, rgba(160, 215, 255, 0.18) 0%, rgba(90, 150, 195, 0.12) 55%, rgba(45, 95, 135, 0.22) 100%);
-            border: 3px solid rgba(200, 240, 255, 0.65); border-top: none;
-            box-shadow:
-                inset 0 -35px 55px rgba(0, 30, 60, 0.5),
-                inset 0 18px 35px rgba(255, 255, 255, 0.25),
-                0 20px 40px rgba(0, 0, 0, 0.8),
-                0 0 0 3px rgba(212, 175, 55, 0.6);
+        .bowl-stage {
+            position: relative;
+            width: 100%;
+            max-width: 560px;
+            height: 405px;
+            margin: 4px auto 14px;
+            border-radius: 28px;
             overflow: hidden;
-        }
-        .glass-bowl::before {
-            content: ""; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
-            width: 96%; height: 26px; border-radius: 50%;
-            background: linear-gradient(180deg, rgba(230, 250, 255, 0.6), rgba(150, 210, 240, 0.25));
-            box-shadow: 0 5px 15px rgba(0,0,0,0.45), inset 0 2px 4px rgba(255,255,255,0.8);
-            border: 2px solid rgba(220, 245, 255, 0.75); z-index: 5;
-        }
-        .glass-bowl::after {
-            content: ""; position: absolute; top: 8%; left: 6%; width: 20%; height: 58%;
-            border-radius: 50%;
-            background: linear-gradient(115deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.05) 55%, transparent 80%);
-            filter: blur(3px); pointer-events: none; z-index: 6;
-        }
-
-        .bowl-label {
-            position: absolute; top: -36px; left: 50%; transform: translateX(-50%);
-            background: linear-gradient(180deg, #f3cf55, #b8860b);
-            color: #1a2617; font-weight: 800; padding: 5px 24px; border-radius: 35px;
-            font-size: 1.05rem; letter-spacing: 2.5px; text-transform: uppercase;
-            border: 2px solid #fff2a8; box-shadow: 0 4px 0 #5a3e0e, 0 6px 14px rgba(0,0,0,0.6);
-            white-space: nowrap; font-family: 'Mountains of Christmas', cursive; z-index: 12;
+            background:
+                radial-gradient(circle at 50% 55%, rgba(255, 220, 120, 0.22) 0%, rgba(255, 190, 70, 0.05) 36%, transparent 62%),
+                radial-gradient(circle at 10% 12%, rgba(220, 40, 40, 0.36) 0%, transparent 42%),
+                radial-gradient(circle at 90% 14%, rgba(40, 170, 90, 0.36) 0%, transparent 42%),
+                radial-gradient(circle at 14% 90%, rgba(30, 140, 75, 0.34) 0%, transparent 45%),
+                radial-gradient(circle at 88% 88%, rgba(200, 35, 35, 0.32) 0%, transparent 45%),
+                linear-gradient(170deg, #0b2b1c 0%, #082116 42%, #05150e 100%);
+            border: 2.5px solid rgba(212, 175, 55, 0.75);
+            box-shadow:
+                inset 0 0 42px rgba(0,0,0,0.68),
+                inset 0 0 0 4px rgba(212, 175, 55, 0.14),
+                0 14px 30px rgba(0,0,0,0.75);
         }
 
-        .chits-grid { position: absolute; inset: 0; z-index: 2; }
+        .stage-stars {
+            position: absolute; inset: 0; pointer-events: none; z-index: 1;
+            background-image:
+                radial-gradient(2px 2px at 30px 40px, rgba(255,255,255,0.85), transparent),
+                radial-gradient(1.5px 1.5px at 95px 85px, rgba(255,240,180,0.8), transparent),
+                radial-gradient(2px 2px at 160px 30px, rgba(255,255,255,0.7), transparent),
+                radial-gradient(1.5px 1.5px at 230px 70px, rgba(255,220,150,0.75), transparent),
+                radial-gradient(2px 2px at 310px 45px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1.5px 1.5px at 380px 90px, rgba(255,235,180,0.75), transparent),
+                radial-gradient(2px 2px at 450px 35px, rgba(255,255,255,0.85), transparent),
+                radial-gradient(1.5px 1.5px at 510px 80px, rgba(255,220,150,0.7), transparent);
+            background-repeat: repeat;
+            background-size: 560px 130px;
+            opacity: 0.7;
+            animation: twinkleStars 3.5s infinite alternate ease-in-out;
+        }
 
-        /* ---------- FULL-COLOUR PAPER CHIT ---------- */
+        .stage-corner-tl, .stage-corner-tr, .stage-corner-bl, .stage-corner-br {
+            position: absolute; width: 42px; height: 42px; pointer-events: none; z-index: 2; opacity: 0.85;
+        }
+        .stage-corner-tl { top: 6px; left: 6px; border-top: 3px solid #d4af37; border-left: 3px solid #d4af37; border-radius: 12px 0 0 0; }
+        .stage-corner-tr { top: 6px; right: 6px; border-top: 3px solid #d4af37; border-right: 3px solid #d4af37; border-radius: 0 12px 0 0; }
+        .stage-corner-bl { bottom: 6px; left: 6px; border-bottom: 3px solid #d4af37; border-left: 3px solid #d4af37; border-radius: 0 0 0 12px; }
+        .stage-corner-br { bottom: 6px; right: 6px; border-bottom: 3px solid #d4af37; border-right: 3px solid #d4af37; border-radius: 0 0 12px 0; }
+
+        .stage-snowbase {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 72px;
+            background:
+                radial-gradient(ellipse at 50% 100%, rgba(255,255,255,0.28) 0%, rgba(200,235,255,0.10) 45%, transparent 72%),
+                linear-gradient(180deg, transparent 0%, rgba(210,240,255,0.14) 100%);
+            z-index: 1; pointer-events: none;
+        }
+
+        /* BIGGER BOWL SVG BACKDROP */
+        .bowl-svg-bg {
+            position: absolute;
+            bottom: 2px; left: 50%; transform: translateX(-50%);
+            width: 470px; height: 258px;
+            z-index: 2; pointer-events: none;
+        }
+        .bowl-svg-bg svg { width: 100%; height: 100%; display: block; }
+
+        .chits-grid {
+            position: absolute;
+            left: 0; right: 0;
+            top: 18px; bottom: 78px;
+            z-index: 4;
+        }
+
+        /* ---------- SMALLER PASTEL PAPER PACKET CHIT ---------- */
         .chit {
-            position: absolute; width: 88px; height: 108px; border-radius: 10px; padding: 6px 5px;
-            display: flex; align-items: center; justify-content: center; user-select: none;
-            border: 2px solid rgba(255, 255, 255, 0.65);
-            box-shadow: 0 6px 10px rgba(0,0,0,0.55), inset 0 0 16px rgba(0,0,0,0.22), inset 0 2px 3px rgba(255,255,255,0.4);
+            position: absolute;
+            width: 54px;
+            height: 64px;
+            border-radius: 8px;
+            padding: 3px;
+            display: flex; align-items: center; justify-content: center;
+            user-select: none;
+            border: 2px solid rgba(255, 255, 255, 0.95);
+            box-shadow:
+                0 5px 9px rgba(0, 0, 0, 0.48),
+                inset 0 2px 3px rgba(255, 255, 255, 0.65),
+                inset 0 -3px 6px rgba(0, 0, 0, 0.14);
             transform-origin: center center;
-            animation: gentleFloat 4s infinite alternate ease-in-out;
-            transition: filter 0.4s ease, opacity 0.4s ease, box-shadow 0.4s ease;
+            animation: gentleFloat 3.6s infinite alternate ease-in-out;
+            transition: filter 0.32s ease, opacity 0.32s ease, box-shadow 0.32s ease;
             overflow: hidden;
         }
         .chit::before {
             content: ""; position: absolute; inset: 0;
             background:
-                repeating-linear-gradient(0deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 1px, transparent 1px, transparent 4px),
-                repeating-linear-gradient(90deg, rgba(0,0,0,0.07) 0px, rgba(0,0,0,0.07) 1px, transparent 1px, transparent 5px);
+                repeating-linear-gradient(0deg, rgba(255,255,255,0.16) 0px, rgba(255,255,255,0.16) 1px, transparent 1px, transparent 4px),
+                linear-gradient(135deg, rgba(255,255,255,0.34) 0%, transparent 44%, rgba(0,0,0,0.08) 100%);
             pointer-events: none; z-index: 1;
         }
         @keyframes gentleFloat {
-            0% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
-            100% { transform: translateY(-5px) rotate(calc(var(--rot, 0deg) + 1.5deg)); }
+            0% { transform: translate(-50%, -50%) translateY(0px) rotate(var(--rot, 0deg)); }
+            100% { transform: translate(-50%, -50%) translateY(-3px) rotate(calc(var(--rot, 0deg) + 1.6deg)); }
         }
 
-        /* Folded Envelope Icon (Pure CSS) */
+        /* Folded cross-envelope badge */
         .chit.folded::after {
-            content: ""; position: absolute; width: 32px; height: 22px;
-            background-color: #fff9e6; border: 2px solid #7a5440; border-radius: 4px;
-            z-index: 4; box-shadow: 0 2px 5px rgba(0,0,0,0.45);
+            content: ""; position: absolute; width: 22px; height: 16px;
+            background: #fffdf7; border: 1.5px solid #8b6f5c; border-radius: 3px;
+            z-index: 4; box-shadow: 0 1px 2px rgba(0,0,0,0.28);
             background-image:
-                linear-gradient(135deg, transparent 46%, #7a5440 46%, #7a5440 54%, transparent 54%),
-                linear-gradient(225deg, transparent 46%, #7a5440 46%, #7a5440 54%, transparent 54%);
+                linear-gradient(135deg, transparent 45%, #8b6f5c 45%, #8b6f5c 55%, transparent 55%),
+                linear-gradient(225deg, transparent 45%, #8b6f5c 45%, #8b6f5c 55%, transparent 55%);
         }
         .chit-name {
-            position: relative; z-index: 3; font-weight: 800; font-size: 0.85rem; line-height: 1.15;
-            text-align: center; color: #fff;
-            text-shadow: 0 1px 3px rgba(0,0,0,0.95), 0 0 5px rgba(0,0,0,0.6);
+            position: relative; z-index: 3; font-weight: 800; font-size: 0.58rem; line-height: 1.05;
+            text-align: center; color: #1b2820;
+            text-shadow: 0 1px 1px rgba(255,255,255,0.9);
             word-break: break-word; width: 100%; opacity: 0; transform: scale(0.7);
-            transition: opacity 0.35s ease, transform 0.35s ease;
+            transition: opacity 0.3s ease, transform 0.3s ease;
         }
         .chit.revealed .chit-name { opacity: 1; transform: scale(1); }
         .chit.revealed::after { opacity: 0; }
         .chit.revealed {
-            box-shadow: 0 0 16px 4px rgba(255, 215, 0, 0.85), 0 6px 12px rgba(0, 0, 0, 0.6);
-            border-color: #ffe680; z-index: 3;
+            box-shadow: 0 0 10px 2px rgba(255, 215, 0, 0.85), 0 4px 8px rgba(0,0,0,0.45);
+            border-color: #ffe680; z-index: 5;
         }
         .chit.eliminated {
-            filter: grayscale(0.95) brightness(0.6); opacity: 0.48;
-            animation-play-state: paused; z-index: 1; border-color: rgba(160, 160, 160, 0.5);
+            filter: grayscale(0.9) brightness(0.62); opacity: 0.4;
+            animation-play-state: paused; z-index: 1;
         }
         .chit.eliminated .chit-name {
             opacity: 1; transform: scale(1);
-            text-decoration: line-through 2px rgba(139, 0, 0, 0.95); color: #e6e6e6;
+            text-decoration: line-through 1.5px rgba(139, 0, 0, 0.9); color: #ddd;
         }
         .chit.eliminated::after { opacity: 0; }
 
+        /* ---------- SHUFFLE JUMP ANIMATION ---------- */
+        .chit.shuffling {
+            z-index: 8 !important;
+            animation: none !important;
+            transition: left 0.42s cubic-bezier(.18,.89,.32,1.28), top 0.42s cubic-bezier(.18,.89,.32,1.28), transform 0.42s cubic-bezier(.18,.89,.32,1.28) !important;
+        }
+        .chit.shuffle-jump {
+            animation: chitJump 0.5s cubic-bezier(.22,1.35,.36,1) !important;
+            z-index: 9 !important;
+        }
+        @keyframes chitJump {
+            0%   { margin-top: 0px; }
+            38%  { margin-top: -38px; }
+            68%  { margin-top: -12px; }
+            100% { margin-top: 0px; }
+        }
+
         /* ============================================================
-           PERSONAL RESULT VIEW (After OK — replaces bowl for that user)
+           PERSONAL RESULT VIEW
            ============================================================ */
         #resultView {
-            display: none;
-            width: 100%;
-            margin: 8px auto 16px;
-            padding: 20px 14px 24px;
+            display: none; width: 100%; max-width: 580px;
+            margin: 4px auto 12px; padding: 16px 12px 20px;
             background:
-                radial-gradient(ellipse at 50% 0%, rgba(255, 230, 140, 0.18) 0%, transparent 60%),
-                linear-gradient(180deg, rgba(22, 60, 40, 0.85) 0%, rgba(10, 30, 20, 0.92) 100%);
-            border: 3px solid #d4af37;
-            border-radius: 26px;
+                radial-gradient(ellipse at 50% 0%, rgba(255, 230, 140, 0.20) 0%, transparent 60%),
+                linear-gradient(180deg, rgba(22, 60, 40, 0.90) 0%, rgba(10, 30, 20, 0.96) 100%);
+            border: 3px solid #d4af37; border-radius: 26px;
             box-shadow: inset 0 0 28px rgba(0,0,0,0.6), 0 14px 28px rgba(0,0,0,0.75);
             text-align: center;
         }
@@ -273,108 +323,81 @@
 
         .result-title {
             font-family: 'Mountains of Christmas', cursive;
-            font-size: 1.9rem;
-            color: #ffe875;
-            letter-spacing: 2px;
+            font-size: 1.7rem; color: #ffe875; letter-spacing: 2px;
             text-shadow: 0 0 10px rgba(255, 215, 0, 0.6), 0 2px 4px rgba(0,0,0,0.8);
             margin-bottom: 4px;
         }
-        .result-subtitle {
-            color: #d8ead8;
-            font-weight: 700;
-            font-size: 0.96rem;
-            margin-bottom: 18px;
-        }
+        .result-subtitle { color: #d8ead8; font-weight: 700; font-size: 0.9rem; margin-bottom: 14px; }
         .result-grid {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 14px;
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
         }
         .result-chit {
-            width: 116px;
-            height: 146px;
-            border-radius: 12px;
+            width: 108px; height: 132px; border-radius: 12px;
             border: 3px solid #fff2a8;
-            box-shadow: 0 0 18px rgba(255,215,0,0.55), 0 10px 20px rgba(0,0,0,0.7);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8px 6px;
-            position: relative;
-            overflow: hidden;
-            animation: resultPop 0.45s cubic-bezier(0.34,1.56,0.64,1) both;
-        }
-        .result-chit::before {
-            content: ""; position: absolute; inset: 0;
-            background:
-                repeating-linear-gradient(0deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 1px, transparent 1px, transparent 4px),
-                repeating-linear-gradient(90deg, rgba(0,0,0,0.07) 0px, rgba(0,0,0,0.07) 1px, transparent 1px, transparent 5px);
-            pointer-events: none;
+            box-shadow: 0 0 16px rgba(255,215,0,0.5), 0 8px 18px rgba(0,0,0,0.7);
+            display: flex; align-items: center; justify-content: center;
+            padding: 8px 6px; position: relative; overflow: hidden;
+            animation: resultPop 0.42s cubic-bezier(0.34,1.56,0.64,1) both;
         }
         .result-chit-name {
-            position: relative;
-            z-index: 2;
-            font-weight: 800;
-            font-size: 1.18rem;
-            color: #fff;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.95), 0 0 4px #000;
+            position: relative; z-index: 2; font-weight: 800; font-size: 1.12rem;
+            color: #1f2a24; text-shadow: 0 1px 2px rgba(255,255,255,0.85);
             word-break: break-word;
         }
         @keyframes resultPop {
-            0% { transform: scale(0.4) translateY(30px); opacity: 0; }
+            0% { transform: scale(0.4) translateY(24px); opacity: 0; }
             100% { transform: scale(1) translateY(0); opacity: 1; }
         }
 
         /* ============================================================
-           POPUP OVERLAY
+           POPUP OVERLAY (6 CHITS POP OUT)
            ============================================================ */
         #popupLayer {
             position: fixed; inset: 0; pointer-events: none; z-index: 9999;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
-            gap: 20px; padding: 16px; opacity: 0; transition: opacity 0.35s ease;
-            background: radial-gradient(circle, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.28) 75%, rgba(0,0,0,0.0) 100%);
+            gap: 18px; padding: 16px; opacity: 0; transition: opacity 0.35s ease;
+            background: radial-gradient(circle, rgba(0,0,0,0.80) 0%, rgba(0,0,0,0.32) 75%, rgba(0,0,0,0.0) 100%);
         }
         #popupLayer.active { opacity: 1; pointer-events: auto; }
         #popupChitsWrap {
             display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
-            gap: 16px; max-width: 100%;
+            gap: 14px; max-width: 100%;
         }
         .popup-chit {
-            width: 126px; height: 160px; border-radius: 12px;
-            border: 3px solid rgba(255,255,255,0.75);
-            box-shadow: 0 14px 28px rgba(0,0,0,0.8), 0 0 22px rgba(255,215,0,0.6), inset 0 0 18px rgba(0,0,0,0.2);
+            width: 114px; height: 142px; border-radius: 12px;
+            border: 3px solid rgba(255,255,255,0.92);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.8), 0 0 18px rgba(255,215,0,0.55);
             display: flex; align-items: center; justify-content: center;
-            position: relative; padding: 10px 8px; overflow: hidden;
-            transform: scale(0.2) translateY(300px) rotate(-15deg); opacity: 0;
-            animation: flyOut 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            position: relative; padding: 8px 6px; overflow: hidden;
+            transform: scale(0.2) translateY(280px) rotate(-15deg); opacity: 0;
+            animation: flyOut 0.62s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
             animation-delay: var(--delay, 0s);
         }
         @keyframes flyOut {
-            0% { transform: scale(0.2) translateY(320px) rotate(-18deg); opacity: 0; }
-            65% { transform: scale(1.1) translateY(-14px) rotate(3deg); opacity: 1; }
+            0% { transform: scale(0.2) translateY(300px) rotate(-18deg); opacity: 0; }
+            65% { transform: scale(1.1) translateY(-12px) rotate(3deg); opacity: 1; }
             100% { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; }
         }
         .popup-chit .popup-name {
-            position: relative; z-index: 3; font-weight: 800; font-size: 1.3rem; line-height: 1.15;
-            text-align: center; color: #fff;
-            text-shadow: 0 2px 5px rgba(0,0,0,0.95), 0 0 4px #000;
-            word-break: break-word; width: 100%; opacity: 0; transform: scale(0.6);
-            transition: opacity 0.4s ease, transform 0.4s ease;
+            position: relative; z-index: 3; font-weight: 800; font-size: 1.12rem; line-height: 1.15;
+            text-align: center; color: #1f2a24;
+            text-shadow: 0 1px 3px rgba(255,255,255,0.9);
+            word-break: break-word; width: 100%; opacity: 0; transform: scale(0.65);
+            transition: opacity 0.35s ease, transform 0.35s ease;
         }
         .popup-chit::after {
-            content: ""; position: absolute; width: 46px; height: 34px;
-            background-color: #fff9e6; border: 2px solid #7a5440; border-radius: 5px;
-            z-index: 4; box-shadow: 0 3px 6px rgba(0,0,0,0.45);
+            content: ""; position: absolute; width: 40px; height: 29px;
+            background: #fffdf7; border: 2px solid #8b6f5c; border-radius: 4px;
+            z-index: 4; box-shadow: 0 2px 5px rgba(0,0,0,0.4);
             background-image:
-                linear-gradient(135deg, transparent 46%, #7a5440 46%, #7a5440 54%, transparent 54%),
-                linear-gradient(225deg, transparent 46%, #7a5440 46%, #7a5440 54%, transparent 54%);
+                linear-gradient(135deg, transparent 45%, #8b6f5c 45%, #8b6f5c 55%, transparent 55%),
+                linear-gradient(225deg, transparent 45%, #8b6f5c 45%, #8b6f5c 55%, transparent 55%);
             transition: opacity 0.3s;
         }
         .popup-chit.unfolded .popup-name { opacity: 1; transform: scale(1); }
         .popup-chit.unfolded::after { opacity: 0; }
         .popup-chit.unfolded {
-            box-shadow: 0 0 24px 6px rgba(255, 215, 0, 0.9), 0 16px 30px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 0 20px 5px rgba(255, 215, 0, 0.85), 0 14px 26px rgba(0,0,0,0.8);
             border-color: #ffe680;
         }
 
@@ -382,31 +405,31 @@
         #okBtn {
             background: linear-gradient(180deg, #32d675, #1f9d55);
             color: #052210; font-family: 'Quicksand', sans-serif; font-weight: 800;
-            font-size: 1.2rem; letter-spacing: 2px; text-transform: uppercase;
-            padding: 14px 54px; border-radius: 50px; border: 3px solid #b0ffd4;
+            font-size: 1.12rem; letter-spacing: 2px; text-transform: uppercase;
+            padding: 12px 44px; border-radius: 50px; border: 3px solid #b0ffd4;
             cursor: pointer; box-shadow: 0 7px 0 #125c30, 0 10px 22px rgba(0,0,0,0.65);
-            display: none; pointer-events: auto; z-index: 20; min-height: 48px;
+            display: none; pointer-events: auto; z-index: 20; min-height: 44px;
         }
-        #okBtn:active { transform: translateY(5px); box-shadow: 0 2px 0 #125c30, 0 10px 22px rgba(0,0,0,0.65); }
+        #okBtn:active { transform: translateY(5px); box-shadow: 0 2px 0 #125c30; }
         #okBtn.visible { display: inline-block; animation: okPop 0.4s cubic-bezier(0.34,1.56,0.64,1); }
         @keyframes okPop { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
         /* ---------- CONFETTI ---------- */
-        .confetti-piece { position: absolute; pointer-events: none; z-index: 6; animation: confettiPop 0.85s ease-out forwards; }
+        .confetti-piece { position: absolute; pointer-events: none; z-index: 6; animation: confettiPop 0.82s ease-out forwards; }
         @keyframes confettiPop {
             0% { transform: translate(0,0) rotate(0deg) scale(1); opacity: 1; }
             100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.3); opacity: 0; }
         }
 
         /* ---------- CONTROLS ---------- */
-        .controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin: 18px 0 8px; }
+        .controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 12px 0 6px; }
         button.main-btn {
             background: linear-gradient(180deg, #e6b830, #b8860b); border: 2px solid #ffd966;
-            font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 1.05rem;
-            padding: 14px 30px; border-radius: 50px; color: #1a2512; letter-spacing: 1.5px;
+            font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 0.98rem;
+            padding: 12px 26px; border-radius: 50px; color: #1a2512; letter-spacing: 1.4px;
             text-transform: uppercase; cursor: pointer;
             box-shadow: 0 7px 0 #6b4e1a, 0 8px 16px rgba(0,0,0,0.35);
-            transition: 0.1s ease; min-height: 48px;
+            transition: 0.1s ease; min-height: 44px;
         }
         button.main-btn:active { transform: translateY(4px); box-shadow: 0 3px 0 #6b4e1a; }
         button.main-btn:disabled {
@@ -415,52 +438,51 @@
         }
 
         .remaining-info {
-            text-align: center; color: #e9dbbd; font-size: 1.05rem; margin-top: 10px;
-            background: #173626; padding: 8px 22px; border-radius: 40px;
+            text-align: center; color: #e9dbbd; font-size: 0.96rem; margin-top: 8px;
+            background: #143323; padding: 7px 18px; border-radius: 40px;
             border: 2px solid #daa520; display: block; width: fit-content;
             margin-left: auto; margin-right: auto; font-weight: 700;
         }
-        .highlight { color: #ffd966; font-weight: 800; font-size: 1.25rem; }
+        .highlight { color: #ffd966; font-weight: 800; font-size: 1.16rem; }
 
         .picked-tracker {
-            margin: 10px auto 0; color: #cfe6d4; font-size: 0.88rem; text-align: center;
-            background: rgba(0,0,0,0.32); border-radius: 35px; padding: 7px 14px;
+            margin: 8px auto 0; color: #cfe6d4; font-size: 0.82rem; text-align: center;
+            background: rgba(0,0,0,0.34); border-radius: 35px; padding: 6px 12px;
             border: 1px solid rgba(212,175,55,0.45); display: block; width: fit-content;
-            max-width: 100%; line-height: 1.6;
+            max-width: 100%; line-height: 1.55;
         }
         .picked-tracker .chip {
             display: inline-block; background: #254d33; border: 1px solid #d4af37;
-            color: #f8f0d5; font-weight: 700; padding: 2px 10px; border-radius: 25px;
-            margin: 2px 3px; font-size: 0.8rem;
+            color: #f8f0d5; font-weight: 700; padding: 2px 9px; border-radius: 25px;
+            margin: 2px 3px; font-size: 0.76rem;
         }
         .picked-tracker .chip.done {
             background: #6b1f1f; border-color: #ff6b6b; text-decoration: line-through; opacity: 0.75;
         }
 
-        .footer {
-            margin-top: 14px; color: #a7b89e; font-size: 0.82rem;
-            text-align: center; letter-spacing: 0.5px;
-        }
+        .footer { margin-top: 10px; color: #a7b89e; font-size: 0.78rem; text-align: center; letter-spacing: 0.4px; }
 
         @media (max-width: 700px) {
             body { padding: 8px; }
-            .banner { height: 185px; }
-            .banner h1 { font-size: 2.1rem; letter-spacing: 3px; margin-top: 34px; }
-            .banner-scene { height: 122px; }
-            .banner-sub span { font-size: 0.8rem; }
-            .banner-star { width: 36px; height: 36px; top: -6px; }
-            .glass-bowl { height: 370px; }
-            .chit { width: 72px; height: 90px; }
-            .chit-name { font-size: 0.7rem; }
-            .popup-chit { width: 98px; height: 128px; }
-            .popup-chit .popup-name { font-size: 0.98rem; }
-            button.main-btn { font-size: 0.95rem; padding: 12px 22px; width: 100%; max-width: 260px; }
-            .who-are-you { padding: 8px 12px; gap: 8px; }
-            #myNameSelect { font-size: 0.95rem; min-width: 150px; }
-            #okBtn { font-size: 1.05rem; padding: 12px 42px; }
-            .result-chit { width: 94px; height: 118px; }
-            .result-chit-name { font-size: 0.96rem; }
-            .result-title { font-size: 1.55rem; }
+            .banner { height: 158px; }
+            .banner h1 { font-size: 1.85rem; letter-spacing: 3px; margin-top: 26px; }
+            .banner-scene { height: 104px; }
+            .banner-sub span { font-size: 0.74rem; }
+            .banner-star { width: 30px; height: 30px; top: -2px; }
+            .bowl-stage { height: 360px; max-width: 100%; }
+            .bowl-svg-bg { width: 400px; height: 220px; bottom: 0; }
+            .chit { width: 46px; height: 55px; }
+            .chit-name { font-size: 0.5rem; }
+            .chit.folded::after { width: 18px; height: 13px; }
+            .popup-chit { width: 92px; height: 118px; }
+            .popup-chit .popup-name { font-size: 0.9rem; }
+            button.main-btn { font-size: 0.9rem; padding: 11px 20px; width: 100%; max-width: 230px; }
+            .who-are-you { padding: 7px 10px; gap: 7px; }
+            #myNameSelect { font-size: 0.88rem; min-width: 138px; }
+            #okBtn { font-size: 0.98rem; padding: 11px 36px; }
+            .result-chit { width: 90px; height: 112px; }
+            .result-chit-name { font-size: 0.92rem; }
+            .result-title { font-size: 1.4rem; }
         }
     </style>
 </head>
@@ -556,7 +578,7 @@
             </div>
             <h1>SECRET SANTA</h1>
             <div class="banner-sub">
-                <span>7 Colours - 7 Names - One Magical Pick</span>
+                <span>7 Colours - 6 Other Names - Pop 6 Chits</span>
             </div>
         </header>
 
@@ -570,15 +592,69 @@
             <span class="who-msg" id="whoMsg">Pick your name first</span>
         </div>
 
-        <!-- BOWL (visible to users who haven't picked on this device) -->
-        <div class="glass-bowl" id="glassBowl">
-            <div class="bowl-label">CHIT BOWL</div>
+        <!-- ============================================================
+             CHRISTMAS-THEMED BOWL STAGE — BIG BOWL, SMALL CHITS
+             ============================================================ -->
+        <div class="bowl-stage" id="bowlStage">
+            <div class="stage-stars"></div>
+            <div class="stage-corner-tl"></div>
+            <div class="stage-corner-tr"></div>
+            <div class="stage-corner-bl"></div>
+            <div class="stage-corner-br"></div>
+            <div class="stage-snowbase"></div>
+
+            <!-- BIGGER CUTE BOWL -->
+            <div class="bowl-svg-bg">
+                <svg viewBox="0 0 420 220" fill="none">
+                    <ellipse cx="210" cy="204" rx="176" ry="17" fill="rgba(0,0,0,0.45)"/>
+                    <path d="M44,54 L47,64 L57,67 L47,70 L44,80 L41,70 L31,67 L41,64 Z" fill="#ffd966"/>
+                    <path d="M376,46 L379,56 L389,59 L379,62 L376,72 L373,62 L363,59 L373,56 Z" fill="#ffd966"/>
+                    <circle cx="82" cy="36" r="3.5" fill="#ff8fab"/>
+                    <circle cx="338" cy="34" r="3.5" fill="#8ecae6"/>
+                    <circle cx="60" cy="106" r="3" fill="#a7e8bd"/>
+                    <circle cx="360" cy="102" r="3" fill="#cdb4db"/>
+
+                    <!-- Bowl back rim -->
+                    <ellipse cx="210" cy="92" rx="168" ry="36" fill="#9fe2ec" stroke="#5fb8c9" stroke-width="3.5"/>
+                    <ellipse cx="210" cy="94" rx="152" ry="28" fill="#2f6a7b"/>
+
+                    <!-- Bowl body (bigger) -->
+                    <path d="M42,94 C50,176 122,214 210,214 C298,214 370,176 378,94 C356,118 286,130 210,130 C134,130 64,118 42,94 Z"
+                          fill="url(#bowlGrad)" stroke="#4aa7b8" stroke-width="4"/>
+                    <path d="M58,98 C82,116 142,126 210,126 C278,126 338,116 362,98"
+                          stroke="#bff2f7" stroke-width="3.2" stroke-linecap="round" opacity="0.8"/>
+                    <path d="M148,204 Q210,222 272,204" stroke="#3f8c9c" stroke-width="9" stroke-linecap="round"/>
+
+                    <!-- Cute face on bowl -->
+                    <ellipse cx="160" cy="170" rx="15" ry="9" fill="#ff9eb5" opacity="0.75"/>
+                    <ellipse cx="260" cy="170" rx="15" ry="9" fill="#ff9eb5" opacity="0.75"/>
+                    <circle cx="178" cy="155" r="6" fill="#17352f"/>
+                    <circle cx="242" cy="155" r="6" fill="#17352f"/>
+                    <circle cx="176" cy="153" r="2" fill="#ffffff"/>
+                    <circle cx="240" cy="153" r="2" fill="#ffffff"/>
+                    <path d="M192,168 Q210,184 228,168" stroke="#17352f" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                    <circle cx="106" cy="146" r="3.2" fill="#ffffff" opacity="0.8"/>
+                    <circle cx="314" cy="146" r="3.2" fill="#ffffff" opacity="0.8"/>
+                    <circle cx="130" cy="178" r="2.8" fill="#ffe066" opacity="0.85"/>
+                    <circle cx="290" cy="178" r="2.8" fill="#ffe066" opacity="0.85"/>
+
+                    <defs>
+                        <linearGradient id="bowlGrad" x1="45" y1="96" x2="375" y2="210" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#7fdbe8"/>
+                            <stop offset="50%" stop-color="#52b6c9"/>
+                            <stop offset="100%" stop-color="#358a9e"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+
+            <!-- Small chits inside big bowl -->
             <div class="chits-grid" id="chitsGrid"></div>
         </div>
 
-        <!-- PERSONAL RESULT VIEW (replaces bowl after OK for the user who picked) -->
+        <!-- PERSONAL RESULT VIEW -->
         <div id="resultView">
-            <div class="result-title">Your 7 Chits</div>
+            <div class="result-title">Your 6 Revealed Chits</div>
             <div class="result-subtitle" id="resultSubtitle"></div>
             <div class="result-grid" id="resultGrid"></div>
         </div>
@@ -592,7 +668,7 @@
         </div>
 
         <div class="footer">
-            Select your name, then tap PICK. One device can only be used by one person.
+            Select your name, tap SHUFFLE to mix the bowl, or PICK to draw 6 chits. Own name is cancelled.
         </div>
     </div>
 
@@ -604,30 +680,21 @@
     <script>
         (function() {
             const COLORS = [
-                { name: 'Crimson',    hex: '#DC143C' },
-                { name: 'Evergreen',  hex: '#2E8B57' },
-                { name: 'Gold',       hex: '#FFD700' },
-                { name: 'Royal Blue', hex: '#4169E1' },
-                { name: 'Snow White', hex: '#F0F0F0' },
-                { name: 'Plum',       hex: '#8E4585' },
-                { name: 'Tangerine',  hex: '#FF8C42' }
+                { name: 'Crimson',    hex: '#ff7b89' },
+                { name: 'Evergreen',  hex: '#7bd389' },
+                { name: 'Gold',       hex: '#ffe066' },
+                { name: 'Royal Blue', hex: '#7cc6fe' },
+                { name: 'Lavender',   hex: '#cdb4db' },
+                { name: 'Plum',       hex: '#d48ec6' },
+                { name: 'Tangerine',  hex: '#ffb067' }
             ];
 
             const NAMES = ['Shuchita', 'Rajat', 'Archana', 'Rishabh', 'Vaishnavi', 'Ankur', 'Sabal'];
 
-            /* ============================================================
-               SHARED STATE SYNC (JSONBin.io)
-               This keeps picked users synced across all phones/devices.
-               ============================================================ */
-            const JSONBIN_BIN_ID = '675a1f00acd3cb34a8b5c8d1'; // optional - replace with your own bin if needed
-            const JSONBIN_API_KEY = '$2a$10$YourMasterKeyHere'; // optional
-            // NOTE: If you don't set up JSONBin, the game still works locally on 1 device.
-            // To make it work across phones, create a free bin at jsonbin.io and paste the bin ID & master key above.
+            const STORAGE_PICKED_KEY = 'secret_santa_picked_v5';
+            const STORAGE_DEVICE_KEY = 'secret_santa_device_user_v5';
 
-            const STORAGE_PICKED_KEY = 'secret_santa_picked_v2';
-            const STORAGE_DEVICE_KEY = 'secret_santa_device_user_v2';
-
-            let pickedMap = {}; // { "Rajat": true, ... }
+            let pickedMap = {};
 
             function loadPickedLocal() {
                 try {
@@ -637,41 +704,6 @@
             }
             function savePickedLocal() {
                 try { localStorage.setItem(STORAGE_PICKED_KEY, JSON.stringify(pickedMap)); } catch (e) {}
-            }
-
-            async function loadPickedRemote() {
-                if (JSONBIN_BIN_ID.includes('675a1f00')) {
-                    // not configured, just use local
-                    loadPickedLocal();
-                    return;
-                }
-                try {
-                    const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`, {
-                        headers: { 'X-Master-Key': JSONBIN_API_KEY }
-                    });
-                    const data = await res.json();
-                    if (data && data.record && typeof data.record === 'object') {
-                        pickedMap = data.record;
-                        savePickedLocal();
-                    }
-                } catch (e) {
-                    loadPickedLocal();
-                }
-            }
-
-            async function savePickedRemote() {
-                savePickedLocal();
-                if (JSONBIN_BIN_ID.includes('675a1f00')) return;
-                try {
-                    await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`, {
-                        method: 'PUT',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-Master-Key': JSONBIN_API_KEY
-                        },
-                        body: JSON.stringify(pickedMap)
-                    });
-                } catch (e) {}
             }
 
             function getDeviceUser() {
@@ -684,10 +716,11 @@
             let chits = [];
             let pickInProgress = false;
             let myName = '';
+            let isShuffling = false;
             const alreadyPicked = new Set();
 
             const grid          = document.getElementById('chitsGrid');
-            const glassBowl     = document.getElementById('glassBowl');
+            const bowlStage     = document.getElementById('bowlStage');
             const remainingSpan = document.getElementById('remainingInfo');
             const shuffleBtn    = document.getElementById('shuffleBtn');
             const pickBtn       = document.getElementById('pickBtn');
@@ -709,14 +742,24 @@
                 });
             }
 
-            function generateChits() {
-                const arr = [];
+            /* 16 visible small chits inside the big bowl */
+            function generateVisibleChits(excludedName) {
+                const namesToUse = NAMES.filter(n => n !== excludedName);
+                const allPossible = [];
                 for (let c = 0; c < COLORS.length; c++) {
-                    for (let n = 0; n < NAMES.length; n++) {
-                        arr.push({ colorIndex: c, name: NAMES[n], eliminated: false, revealed: false });
+                    for (let i = 0; i < namesToUse.length; i++) {
+                        allPossible.push({
+                            colorIndex: c,
+                            name: namesToUse[i],
+                            eliminated: false,
+                            revealed: false
+                        });
                     }
                 }
-                return arr;
+                const shuffled = shuffleArray([...allPossible]);
+                const active = shuffled.filter(x => !alreadyPicked.has(x.name));
+                const eliminated = shuffled.filter(x => alreadyPicked.has(x.name));
+                return [...active, ...eliminated].slice(0, 16);
             }
 
             function shuffleArray(a) {
@@ -737,29 +780,47 @@
                 return `rgb(${r}, ${g}, ${b})`;
             }
 
-            function scatterChits() {
-                const bowlRect = glassBowl.getBoundingClientRect();
-                const bowlW = bowlRect.width;
-                const bowlH = bowlRect.height;
-                const isMobile = bowlW < 500;
-                const padX = isMobile ? 40 : 50;
-                const padTop = isMobile ? 52 : 62;
-                const padBottom = isMobile ? 42 : 52;
-                const usableW = Math.max(80, bowlW - padX * 2);
-                const usableH = Math.max(80, bowlH - padTop - padBottom);
-                chits.forEach((chit) => {
-                    chit.posX = padX + Math.random() * usableW;
-                    chit.posY = padTop + Math.random() * usableH;
-                    chit.rot = (Math.random() * 40) - 20;
+            /* Scatter smaller chits inside the BIG bowl mouth */
+            function scatterChitsInsideBowl() {
+                const stageRect = bowlStage.getBoundingClientRect();
+                const stageW = stageRect.width;
+                const stageH = stageRect.height;
+                const isMobile = stageW < 480;
+
+                const centerX = stageW / 2;
+                const mouthY = isMobile ? stageH * 0.52 : stageH * 0.53;
+                const spreadX = Math.min(stageW * 0.31, isMobile ? 132 : 172);
+                const spreadY = isMobile ? 62 : 74;
+
+                chits.forEach((chit, idx) => {
+                    const angle = (idx * 2.399963) % (Math.PI * 2);
+                    const radius = Math.sqrt((idx + 0.5) / Math.max(1, chits.length));
+                    const rx = Math.cos(angle) * radius * spreadX;
+                    const ry = Math.sin(angle) * radius * spreadY;
+
+                    let px = centerX + rx + (Math.random() - 0.5) * 14;
+                    let py = mouthY + ry * 0.68 - 10 + (Math.random() - 0.5) * 10;
+
+                    const minX = centerX - spreadX - 14;
+                    const maxX = centerX + spreadX + 14;
+                    const minY = mouthY - spreadY * 0.95 - 8;
+                    const maxY = mouthY + spreadY * 0.62;
+
+                    px = Math.max(minX, Math.min(maxX, px));
+                    py = Math.max(minY, Math.min(maxY, py));
+
+                    chit.posX = px;
+                    chit.posY = py;
+                    chit.rot = (Math.random() * 52) - 26;
                 });
             }
 
-            function positionChitElement(el, chit) {
+            function applyChitPosition(el, chit) {
                 el.style.left = chit.posX + 'px';
                 el.style.top  = chit.posY + 'px';
                 el.style.setProperty('--rot', chit.rot + 'deg');
                 el.style.transform = `translate(-50%, -50%) rotate(${chit.rot}deg)`;
-                el.style.animationDelay = (Math.random() * 3) + 's';
+                el.style.animationDelay = (Math.random() * 2.4) + 's';
             }
 
             function updateRemainingInfo() {
@@ -788,7 +849,10 @@
 
             function renderChits() {
                 grid.innerHTML = '';
-                // When rendering the bowl, reflect eliminated state from alreadyPicked
+                const currentExcluded = myName || '';
+                chits = generateVisibleChits(currentExcluded);
+                scatterChitsInsideBowl();
+
                 chits.forEach((chit) => {
                     const colorObj = COLORS[chit.colorIndex];
                     const isElim = alreadyPicked.has(chit.name);
@@ -796,14 +860,17 @@
                     div.className = 'chit';
                     if (isElim) { div.classList.add('eliminated', 'revealed'); }
                     else { div.classList.add('folded'); }
+
                     div.style.backgroundColor = colorObj.hex;
                     div.style.backgroundImage =
-                        `linear-gradient(145deg, ${adjustBrightness(colorObj.hex, 28)} 0%, ${colorObj.hex} 45%, ${adjustBrightness(colorObj.hex, -32)} 100%)`;
+                        `linear-gradient(145deg, ${adjustBrightness(colorObj.hex, 22)} 0%, ${colorObj.hex} 52%, ${adjustBrightness(colorObj.hex, -16)} 100%)`;
+
                     const nameDiv = document.createElement('div');
                     nameDiv.className = 'chit-name';
                     nameDiv.textContent = chit.name;
                     div.appendChild(nameDiv);
-                    positionChitElement(div, chit);
+
+                    applyChitPosition(div, chit);
                     grid.appendChild(div);
                 });
                 updateRemainingInfo();
@@ -811,7 +878,7 @@
             }
 
             function burstConfetti(chitEl, colorHex) {
-                const pieceCount = 20;
+                const pieceCount = 18;
                 const palette = [colorHex, '#FFD700', '#FFFFFF', '#FF4D4D', '#2ECC71', '#4DA6FF', '#FF9F43'];
                 for (let i = 0; i < pieceCount; i++) {
                     const p = document.createElement('span');
@@ -819,17 +886,17 @@
                     p.style.left = (chitEl.offsetWidth / 2) + 'px';
                     p.style.top  = (chitEl.offsetHeight / 2) + 'px';
                     const angle = Math.random() * Math.PI * 2;
-                    const dist  = 45 + Math.random() * 85;
+                    const dist  = 40 + Math.random() * 75;
                     p.style.setProperty('--tx', (Math.cos(angle) * dist) + 'px');
-                    p.style.setProperty('--ty', (Math.sin(angle) * dist - 25) + 'px');
+                    p.style.setProperty('--ty', (Math.sin(angle) * dist - 22) + 'px');
                     p.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
                     p.style.background = palette[Math.floor(Math.random() * palette.length)];
                     if (Math.random() > 0.5) p.style.borderRadius = '50%';
-                    p.style.width = (5 + Math.random() * 7) + 'px';
-                    p.style.height = (5 + Math.random() * 7) + 'px';
-                    p.style.animationDuration = (0.65 + Math.random() * 0.45) + 's';
+                    p.style.width = (5 + Math.random() * 6) + 'px';
+                    p.style.height = (5 + Math.random() * 6) + 'px';
+                    p.style.animationDuration = (0.6 + Math.random() * 0.4) + 's';
                     chitEl.appendChild(p);
-                    setTimeout(() => p.remove(), 1300);
+                    setTimeout(() => p.remove(), 1200);
                 }
             }
 
@@ -845,16 +912,13 @@
                 });
             }
 
-            /* ============================================================
-               PERSONAL RESULT VIEW — replaces bowl after OK
-               ============================================================ */
             function showPersonalResult(pickedItems, userName) {
                 resultGrid.innerHTML = '';
-                resultSubtitle.textContent = `${userName}, here are your 7 revealed chits`;
+                resultSubtitle.textContent = `${userName}, here are your 6 revealed chits`;
                 pickedItems.forEach((item, idx) => {
                     const el = document.createElement('div');
                     el.className = 'result-chit';
-                    el.style.background = `linear-gradient(145deg, ${adjustBrightness(item.color.hex, 28)} 0%, ${item.color.hex} 45%, ${adjustBrightness(item.color.hex, -32)} 100%)`;
+                    el.style.background = `linear-gradient(145deg, ${adjustBrightness(item.color.hex, 22)} 0%, ${item.color.hex} 52%, ${adjustBrightness(item.color.hex, -16)} 100%)`;
                     el.style.animationDelay = (idx * 0.07) + 's';
                     const nm = document.createElement('div');
                     nm.className = 'result-chit-name';
@@ -862,13 +926,10 @@
                     el.appendChild(nm);
                     resultGrid.appendChild(el);
                 });
-                glassBowl.style.display = 'none';
+                bowlStage.style.display = 'none';
                 resultView.classList.add('visible');
             }
 
-            /* ============================================================
-               DEVICE LOCK
-               ============================================================ */
             function applyDeviceLock() {
                 const deviceUser = getDeviceUser();
                 if (!deviceUser) return;
@@ -909,10 +970,80 @@
             }
 
             /* ============================================================
-               PICK FLOW
+               SHUFFLE WITH JUMP & LAND INSIDE BOWL
+               ============================================================ */
+            async function shuffleChits() {
+                if (getDeviceUser() || isShuffling || pickInProgress) return;
+                isShuffling = true;
+                shuffleBtn.disabled = true;
+                pickBtn.disabled = true;
+
+                const elements = [...grid.children].filter(el => el.classList.contains('chit'));
+                if (!elements.length) {
+                    isShuffling = false;
+                    shuffleBtn.disabled = false;
+                    return;
+                }
+
+                elements.forEach((el, i) => {
+                    el.classList.add('shuffling');
+                    const lift = 40 + Math.random() * 20;
+                    const swing = (Math.random() - 0.5) * 26;
+                    const newRot = (Math.random() * 65) - 32;
+                    el.style.transform =
+                        `translate(calc(-50% + ${swing}px), calc(-50% - ${lift}px)) rotate(${newRot}deg) scale(1.06)`;
+                    el.style.zIndex = 10 + (i % 5);
+                });
+
+                await new Promise(r => setTimeout(r, 260));
+
+                scatterChitsInsideBowl();
+
+                elements.forEach((el, i) => {
+                    const chit = chits[i];
+                    if (!chit) return;
+                    el.classList.add('shuffle-jump');
+                    el.style.animationDelay = (i * 0.018) + 's';
+                    applyChitPosition(el, chit);
+                });
+
+                for (let k = 0; k < 6; k++) {
+                    const spark = document.createElement('span');
+                    spark.className = 'confetti-piece';
+                    spark.style.left = (bowlStage.offsetWidth * 0.26 + Math.random() * bowlStage.offsetWidth * 0.48) + 'px';
+                    spark.style.top = (bowlStage.offsetHeight * 0.38 + Math.random() * 70) + 'px';
+                    spark.style.setProperty('--tx', ((Math.random() - 0.5) * 44) + 'px');
+                    spark.style.setProperty('--ty', (-26 - Math.random() * 34) + 'px');
+                    spark.style.setProperty('--rot', '360deg');
+                    spark.style.background = COLORS[k % COLORS.length].hex;
+                    spark.style.width = '6px';
+                    spark.style.height = '6px';
+                    spark.style.borderRadius = '50%';
+                    spark.style.animationDuration = '0.6s';
+                    grid.appendChild(spark);
+                    setTimeout(() => spark.remove(), 720);
+                }
+
+                await new Promise(r => setTimeout(r, 480));
+
+                elements.forEach(el => {
+                    el.classList.remove('shuffling', 'shuffle-jump');
+                    el.style.zIndex = '';
+                    el.style.animationDelay = (Math.random() * 2.2) + 's';
+                });
+
+                isShuffling = false;
+                shuffleBtn.disabled = false;
+                if (myName && !alreadyPicked.has(myName)) {
+                    pickBtn.disabled = false;
+                }
+            }
+
+            /* ============================================================
+               PICK FLOW — excludes own name, pops 6 chits
                ============================================================ */
             async function pick() {
-                if (pickInProgress) return;
+                if (pickInProgress || isShuffling) return;
 
                 const deviceUser = getDeviceUser();
                 if (deviceUser) {
@@ -934,10 +1065,13 @@
                     return;
                 }
 
+                const otherNames = NAMES.filter(n => n !== myName);
                 const activeByColor = COLORS.map((_, ci) =>
-                    chits.map((ch, idx) => ({ ch, idx }))
-                         .filter(({ ch }) => ch.colorIndex === ci && !alreadyPicked.has(ch.name) && ch.name !== myName)
+                    otherNames
+                        .map(name => ({ ch: { colorIndex: ci, name }, color: COLORS[ci] }))
+                        .filter(({ ch }) => !alreadyPicked.has(ch.name))
                 );
+
                 if (activeByColor.some(arr => arr.length === 0)) {
                     whoMsg.textContent = 'No valid chits left for you to pick';
                     whoMsg.style.color = '#ff6b6b';
@@ -951,9 +1085,11 @@
 
                 setDeviceUser(myName);
 
-                const picked = activeByColor.map(arr => {
+                const shuffledColorIndices = shuffleArray([0,1,2,3,4,5,6]).slice(0, 6);
+                const picked = shuffledColorIndices.map(ci => {
+                    const arr = activeByColor[ci];
                     const item = arr[Math.floor(Math.random() * arr.length)];
-                    return { ...item, color: COLORS[item.ch.colorIndex] };
+                    return { ...item, color: COLORS[ci] };
                 });
 
                 popupChitsWrap.innerHTML = '';
@@ -966,7 +1102,7 @@
                     el.style.setProperty('--delay', (i * 0.09) + 's');
                     el.style.backgroundColor = item.color.hex;
                     el.style.backgroundImage =
-                        `linear-gradient(145deg, ${adjustBrightness(item.color.hex, 28)} 0%, ${item.color.hex} 45%, ${adjustBrightness(item.color.hex, -32)} 100%)`;
+                        `linear-gradient(145deg, ${adjustBrightness(item.color.hex, 22)} 0%, ${item.color.hex} 52%, ${adjustBrightness(item.color.hex, -16)} 100%)`;
                     const nm = document.createElement('div');
                     nm.className = 'popup-name';
                     nm.textContent = item.ch.name;
@@ -974,7 +1110,7 @@
                     popupChitsWrap.appendChild(el);
                 });
 
-                await new Promise(r => setTimeout(r, 720));
+                await new Promise(r => setTimeout(r, 660));
 
                 const popupChits = [...popupChitsWrap.querySelectorAll('.popup-chit')];
                 for (let i = 0; i < popupChits.length; i++) {
@@ -982,24 +1118,20 @@
                     const item = picked[i];
                     el.classList.add('unfolded');
                     burstConfetti(el, item.color.hex);
-                    await new Promise(r => setTimeout(r, 240));
+                    await new Promise(r => setTimeout(r, 210));
                 }
 
                 await waitForOk();
 
                 popupLayer.classList.remove('active');
-                await new Promise(r => setTimeout(r, 320));
+                await new Promise(r => setTimeout(r, 300));
                 popupChitsWrap.innerHTML = '';
 
-                // Mark user as picked in shared state
                 alreadyPicked.add(myName);
                 pickedMap[myName] = true;
-                await savePickedRemote();
+                savePickedLocal();
 
-                // Show personal result view (replaces bowl)
                 showPersonalResult(picked, myName);
-
-                // Lock device + refresh UI
                 applyDeviceLock();
                 updatePickedTracker();
                 updateRemainingInfo();
@@ -1008,26 +1140,19 @@
                 pickInProgress = false;
             }
 
-            function shuffleChits() {
-                if (getDeviceUser()) return;
-                chits = shuffleArray(chits);
-                scatterChits();
-                renderChits();
-            }
-
             function createSnowflakes() {
                 const snowContainer = document.getElementById('snowContainer');
-                const count = window.innerWidth < 600 ? 28 : 42;
+                const count = window.innerWidth < 600 ? 22 : 34;
                 for (let i = 0; i < count; i++) {
                     const f = document.createElement('div');
                     f.classList.add('snow-dot');
-                    const size = 3 + Math.random() * 5;
+                    const size = 3 + Math.random() * 4;
                     f.style.width = size + 'px';
                     f.style.height = size + 'px';
                     f.style.left = Math.random() * 100 + '%';
-                    f.style.animationDuration = (6 + Math.random() * 7) + 's';
-                    f.style.animationDelay = (Math.random() * 7) + 's';
-                    f.style.opacity = (0.35 + Math.random() * 0.5);
+                    f.style.animationDuration = (6 + Math.random() * 6) + 's';
+                    f.style.animationDelay = (Math.random() * 6) + 's';
+                    f.style.opacity = (0.35 + Math.random() * 0.45);
                     snowContainer.appendChild(f);
                 }
             }
@@ -1035,16 +1160,16 @@
             function createBannerFlakes() {
                 const banner = document.getElementById('banner');
                 if (!banner) return;
-                for (let i = 0; i < 12; i++) {
+                for (let i = 0; i < 9; i++) {
                     const f = document.createElement('span');
                     f.className = 'banner-flake';
-                    const size = 3 + Math.random() * 3.5;
+                    const size = 3 + Math.random() * 2.5;
                     f.style.width = size + 'px';
                     f.style.height = size + 'px';
                     f.style.left = (Math.random() * 100) + '%';
-                    f.style.animationDuration = (4 + Math.random() * 4) + 's';
-                    f.style.animationDelay = (Math.random() * 5) + 's';
-                    f.style.opacity = (0.5 + Math.random() * 0.45);
+                    f.style.animationDuration = (4 + Math.random() * 3.5) + 's';
+                    f.style.animationDelay = (Math.random() * 4) + 's';
+                    f.style.opacity = (0.5 + Math.random() * 0.4);
                     banner.appendChild(f);
                 }
             }
@@ -1064,6 +1189,7 @@
                         whoMsg.textContent = 'Pick your name first';
                         whoMsg.style.color = '#ffd966';
                         pickBtn.disabled = true;
+                        renderChits();
                         return;
                     }
                     if (alreadyPicked.has(myName)) {
@@ -1072,23 +1198,20 @@
                         pickBtn.disabled = true;
                         return;
                     }
-                    whoMsg.textContent = `Picking as: ${myName}`;
+                    whoMsg.textContent = `Picking as: ${myName} (own name cancelled)`;
                     whoMsg.style.color = '#ffd966';
                     pickBtn.disabled = false;
+                    renderChits();
                 });
             }
 
-            async function init() {
-                await loadPickedRemote();
+            function init() {
+                loadPickedLocal();
                 syncAlreadyPickedFromMap();
 
                 populateSelect();
-                chits = generateChits();
-                chits = shuffleArray(chits);
-                requestAnimationFrame(() => {
-                    scatterChits();
-                    renderChits();
-                });
+                renderChits();
+
                 updatePickedTracker();
                 updateRemainingInfo();
                 pickBtn.disabled = true;
@@ -1101,14 +1224,17 @@
 
                 if (getDeviceUser()) {
                     applyDeviceLock();
-                    // If this device already picked, keep bowl hidden and show message
-                    glassBowl.style.display = 'none';
+                    bowlStage.style.display = 'none';
                 }
 
                 window.addEventListener('resize', () => {
                     if (chits.length && !getDeviceUser()) {
-                        scatterChits();
-                        renderChits();
+                        scatterChitsInsideBowl();
+                        [...grid.children].forEach((el, idx) => {
+                            if (chits[idx] && el.classList.contains('chit')) {
+                                applyChitPosition(el, chits[idx]);
+                            }
+                        });
                     }
                 });
             }
