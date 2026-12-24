@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>?? Secret Santa • Christmas Chits ??</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Quicksand:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Quicksand', sans-serif;
+            background: #0a1f1c;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(180, 230, 180, 0.1) 0%, transparent 30%),
+                radial-gradient(circle at 90% 70%, rgba(255, 215, 0, 0.08) 0%, transparent 40%),
+                repeating-linear-gradient(45deg, rgba(200, 230, 200, 0.02) 0px, rgba(200, 230, 200, 0.02) 2px,
+                                          rgba(150, 200, 150, 0.02) 2px, rgba(150, 200, 150, 0.02) 4px);
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: white;
+            font-size: 1.5rem;
+            opacity: 0.7;
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(10, 30, 20, 0.55);
+            backdrop-filter: blur(6px);
+            border-radius: 70px 70px 40px 40px;
+            padding: 0 25px 45px;
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.7), 0 0 0 2px #2d5a3b, 0 0 0 6px #0e2b1a;
+            border: 2px solid #d4af37;
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        /* ============================================================
+           ATTRACTIVE CHRISTMAS BANNER
+           ============================================================ */
+        .banner {
+            position: relative;
+            margin: 0 -25px 28px;
+            height: 250px;
+            border-radius: 68px 68px 0 0;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(255, 240, 180, 0.35) 0%, transparent 55%),
+                radial-gradient(circle at 15% 85%, rgba(255, 80, 80, 0.35) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(80, 200, 120, 0.35) 0%, transparent 45%),
+                linear-gradient(160deg, #6b0000 0%, #b30000 25%, #1b5e20 70%, #0d3b14 100%);
+            box-shadow:
+                inset 0 -8px 22px rgba(0,0,0,0.55),
+                inset 0 8px 18px rgba(255,255,255,0.15),
+                0 12px 30px rgba(0,0,0,0.6);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Starry night sky */
+        .banner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent),
+                radial-gradient(2px 2px at 160px 30px, #fff, transparent),
+                radial-gradient(1px 1px at 200px 70px, rgba(255,255,255,0.7), transparent),
+                radial-gradient(1px 1px at 250px 40px, #fff, transparent),
+                radial-gradient(2px 2px at 300px 90px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 350px 20px, #fff, transparent),
+                radial-gradient(2px 2px at 400px 60px, rgba(255,255,255,0.7), transparent),
+                radial-gradient(1px 1px at 450px 30px, #fff, transparent),
+                radial-gradient(2px 2px at 500px 80px, rgba(255,255,255,0.6), transparent);
+            background-repeat: repeat;
+            background-size: 550px 120px;
+            opacity: 0.55;
+            animation: twinkleStars 4s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: 1;
+        }
+        @keyframes twinkleStars {
+            from { opacity: 0.35; }
+            to   { opacity: 0.7; }
+        }
+
+        .banner::after {
+            content: "";
+            position: absolute;
+            top: -40%;
+            left: -20%;
+            width: 140%;
+            height: 120%;
+            background: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.14) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ---- Santa & Snowman + Trees scene ---- */
+        .banner-scene {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 170px;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .banner-scene svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* snowy ground */
+        .banner-snow {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 26px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(220,235,255,0.97));
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            z-index: 3;
+            pointer-events: none;
+            box-shadow: 0 -4px 12px rgba(255,255,255,0.4);
+        }
+
+        /* Top star */
+        .banner-star {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3.6rem;
+            color: #ffd966;
+            text-shadow: 0 0 18px gold, 0 0 38px #ffb347, 0 0 60px #ff8c00;
+            animation: starPulse 1.8s infinite alternate;
+            z-index: 5;
+            line-height: 1;
+        }
+        @keyframes starPulse {
+            from { opacity: 0.75; text-shadow: 0 0 12px gold, 0 0 26px #ffb347; transform: translateX(-50%) scale(0.96); }
+            to   { opacity: 1;    text-shadow: 0 0 26px #ffdd44, 0 0 48px #ffaa00, 0 0 80px #ff7b00; transform: translateX(-50%) scale(1.08); }
+        }
+
+        /* Title */
+        .banner h1 {
+            position: relative;
+            z-index: 6;
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 3.6rem;
+            color: #fffbe8;
+            margin: 48px 0 0;
+            letter-spacing: 5px;
+            font-weight: 700;
+            word-break: break-word;
+            text-shadow:
+                0 0 8px #ffd966,
+                0 2px 0 #7a0a0a,
+                0 4px 0 #5a0606,
+                0 6px 14px rgba(0,0,0,0.75);
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+        @keyframes titleGlow {
+            from { text-shadow: 0 0 8px #ffd966, 0 2px 0 #7a0a0a, 0 4px 0 #5a0606, 0 6px 14px rgba(0,0,0,0.75); }
+            to   { text-shadow: 0 0 20px #fff2a8, 0 2px 0 #7a0a0a, 0 4px 0 #5a0606, 0 6px 18px rgba(0,0,0,0.85); }
+        }
+
+        /* Subtitle */
+        .banner-sub {
+            position: relative;
+            z-index: 6;
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 28px;
+            border-radius: 50px;
+            background: rgba(0,0,0,0.35);
+            border: 1.5px solid rgba(255,215,0,0.65);
+            box-shadow: inset 0 2px 6px rgba(255,255,255,0.12), 0 4px 12px rgba(0,0,0,0.45);
+            backdrop-filter: blur(3px);
+        }
+        .banner-sub span {
+            color: #ffeeb0;
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        /* Animated snowflakes inside banner */
+        .banner-flake {
+            position: absolute;
+            color: white;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            animation: bannerFlakeFall linear infinite;
+            z-index: 4;
+            pointer-events: none;
+        }
+        @keyframes bannerFlakeFall {
+            0%   { transform: translateY(-30px) rotate(0deg); opacity: 0; }
+            10%  { opacity: 0.9; }
+            90%  { opacity: 0.9; }
+            100% { transform: translateY(260px) rotate(360deg); opacity: 0; }
+        }
+
+        /* ============================================================
+           WHO ARE YOU? SELECTOR
+           ============================================================ */
+        .who-are-you {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin: 0 auto 22px;
+            padding: 12px 22px;
+            background: rgba(46, 90, 59, 0.55);
+            border: 2px solid #d4af37;
+            border-radius: 60px;
+            box-shadow: 0 6px 0 #0e2b1a, inset 0 0 20px rgba(255,215,0,0.15);
+            max-width: 720px;
+        }
+
+        .who-are-you label {
+            color: #f8f0d5;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.6px;
+            white-space: nowrap;
+        }
+
+        #myNameSelect {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 10px 18px;
+            border-radius: 40px;
+            border: 2px solid #ffd966;
+            background: #fdf6e3;
+            color: #2f1f0f;
+            cursor: pointer;
+            outline: none;
+            box-shadow: 0 4px 0 #6b4e1a;
+            transition: 0.15s;
+            min-width: 190px;
+        }
+        #myNameSelect:focus { box-shadow: 0 4px 0 #6b4e1a, 0 0 0 3px rgba(255,215,0,0.5); }
+        #myNameSelect:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .who-msg {
+            color: #ffd966;
+            font-weight: 700;
+            font-size: 1rem;
+            background: rgba(0,0,0,0.35);
+            padding: 6px 14px;
+            border-radius: 30px;
+            white-space: nowrap;
+        }
+
+        /* ============================================================
+           GLASS BOWL
+           ============================================================ */
+        .glass-bowl {
+            position: relative;
+            width: 100%;
+            height: 520px;
+            margin: 10px auto 25px;
+            border-radius: 0 0 50% 50% / 0 0 32% 32%;
+            background:
+                radial-gradient(ellipse at 50% 0%,   rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.03) 45%, transparent 70%),
+                radial-gradient(ellipse at 50% 110%, rgba(255,255,255,0.16) 0%, transparent 60%),
+                linear-gradient(180deg, rgba(180, 225, 255, 0.16) 0%, rgba(120, 180, 220, 0.10) 55%, rgba(60, 110, 150, 0.18) 100%);
+            border: 3px solid rgba(200, 240, 255, 0.65);
+            border-top: none;
+            box-shadow:
+                inset 0 -40px 60px rgba(0, 40, 70, 0.45),
+                inset 0 20px 40px rgba(255, 255, 255, 0.25),
+                inset 0 0 80px rgba(140, 220, 255, 0.18),
+                0 25px 45px rgba(0, 0, 0, 0.75),
+                0 0 0 3px rgba(212, 175, 55, 0.55);
+            overflow: hidden;
+            backdrop-filter: blur(2px);
+        }
+
+        .glass-bowl::before {
+            content: "";
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 96%;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, rgba(230, 250, 255, 0.55), rgba(150, 210, 240, 0.25));
+            box-shadow:
+                0 6px 18px rgba(0,0,0,0.45),
+                inset 0 2px 4px rgba(255,255,255,0.8),
+                inset 0 -3px 6px rgba(80, 140, 180, 0.5);
+            border: 2px solid rgba(220, 245, 255, 0.75);
+            z-index: 5;
+        }
+
+        .glass-bowl::after {
+            content: "";
+            position: absolute;
+            top: 8%;
+            left: 6%;
+            width: 22%;
+            height: 62%;
+            border-radius: 50%;
+            background: linear-gradient(115deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.05) 55%, transparent 80%);
+            filter: blur(3px);
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        .bowl-label {
+            position: absolute;
+            top: -46px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(180deg, #d4af37, #b8860b);
+            color: #1e2b1a;
+            font-weight: 800;
+            padding: 7px 34px;
+            border-radius: 40px;
+            font-size: 1.3rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border: 2px solid #ffd966;
+            box-shadow: 0 5px 0 #5a3e0e, 0 8px 18px rgba(0,0,0,0.55);
+            white-space: nowrap;
+            font-family: 'Mountains of Christmas', cursive;
+            z-index: 12;
+        }
+
+        .chits-grid {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+        }
+
+        /* ---------- PAPER CHIT ---------- */
+        .chit {
+            position: absolute;
+            width: 104px;
+            height: 122px;
+            border-radius: 10px;
+            padding: 8px 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            border: 2px solid rgba(255, 255, 255, 0.55);
+            background-blend-mode: overlay;
+            box-shadow:
+                0 6px 10px rgba(0, 0, 0, 0.45),
+                inset 0 0 18px rgba(0, 0, 0, 0.18),
+                inset 0 2px 3px rgba(255, 255, 255, 0.35);
+            transform-origin: center center;
+            animation: gentleFloat 4s infinite alternate ease-in-out;
+            transition: filter 0.4s ease, opacity 0.4s ease, box-shadow 0.4s ease;
+            overflow: hidden;
+        }
+
+        .chit::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-linear-gradient(0deg,  rgba(255,255,255,0.07) 0px, rgba(255,255,255,0.07) 1px, transparent 1px, transparent 4px),
+                repeating-linear-gradient(90deg, rgba(0,0,0,0.06) 0px, rgba(0,0,0,0.06) 1px, transparent 1px, transparent 5px);
+            border-radius: 8px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes gentleFloat {
+            0%   { transform: translateY(0px)   rotate(var(--rot, 0deg)) scale(1); }
+            100% { transform: translateY(-6px)  rotate(calc(var(--rot, 0deg) + 1.5deg)) scale(1.01); }
+        }
+
+        .chit.folded::after {
+            content: "??";
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.85;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45));
+            z-index: 4;
+            transition: opacity 0.3s;
+        }
+        .chit.folded {
+            background-image:
+                linear-gradient(135deg, rgba(255,255,255,0.35) 0%, transparent 40%),
+                linear-gradient(315deg, rgba(0,0,0,0.25) 0%, transparent 40%);
+        }
+
+        .chit-name {
+            position: relative;
+            z-index: 3;
+            font-weight: 800;
+            font-size: 0.9rem;
+            line-height: 1.15;
+            text-align: center;
+            color: #ffffff;
+            text-shadow:
+                0 1px 2px rgba(0, 0, 0, 0.85),
+                0 0 6px rgba(0, 0, 0, 0.45);
+            word-break: break-word;
+            padding: 2px 3px;
+            width: 100%;
+            letter-spacing: 0.4px;
+            opacity: 0;
+            transform: scale(0.7);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .chit.revealed .chit-name { opacity: 1; transform: scale(1); }
+        .chit.revealed.folded::after,
+        .chit.revealed::after { opacity: 0; }
+        .chit.revealed {
+            box-shadow:
+                0 0 18px 4px rgba(255, 215, 0, 0.75),
+                0 8px 14px rgba(0, 0, 0, 0.55),
+                inset 0 0 18px rgba(255, 255, 255, 0.25);
+            border-color: #ffe680;
+            z-index: 3;
+        }
+
+        .chit.eliminated {
+            filter: grayscale(0.95) brightness(0.62);
+            opacity: 0.5;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+            animation-play-state: paused;
+            z-index: 1;
+            border-color: rgba(160, 160, 160, 0.5);
+        }
+        .chit.eliminated .chit-name {
+            opacity: 1;
+            transform: scale(1);
+            text-decoration: line-through 2px rgba(139, 0, 0, 0.9);
+            color: #e6e6e6;
+        }
+        .chit.eliminated::after { opacity: 0; }
+
+        /* ============================================================
+           POP-OUT OVERLAY
+           ============================================================ */
+        #popupLayer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 26px;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            background: radial-gradient(circle, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 70%, rgba(0,0,0,0.0) 100%);
+        }
+        #popupLayer.active { opacity: 1; pointer-events: auto; }
+
+        #popupChitsWrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 26px;
+            max-width: 100%;
+        }
+
+        .popup-chit {
+            width: 155px;
+            height: 190px;
+            border-radius: 12px;
+            border: 3px solid rgba(255, 255, 255, 0.7);
+            box-shadow:
+                0 18px 34px rgba(0, 0, 0, 0.75),
+                0 0 28px rgba(255, 215, 0, 0.55),
+                inset 0 0 22px rgba(0, 0, 0, 0.2),
+                inset 0 2px 4px rgba(255, 255, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 12px 10px;
+            overflow: hidden;
+            transform: scale(0.2) translateY(340px) rotate(-18deg);
+            opacity: 0;
+            animation: flyOut 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            animation-delay: var(--delay, 0s);
+            transform-origin: center bottom;
+            background-blend-mode: overlay;
+        }
+
+        .popup-chit::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-linear-gradient(0deg,  rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 1px, transparent 1px, transparent 4px),
+                repeating-linear-gradient(90deg, rgba(0,0,0,0.06) 0px, rgba(0,0,0,0.06) 1px, transparent 1px, transparent 5px);
+            pointer-events: none;
+            border-radius: 9px;
+        }
+
+        @keyframes flyOut {
+            0%   { transform: scale(0.2) translateY(360px) rotate(-20deg); opacity: 0; }
+            60%  { transform: scale(1.09) translateY(-16px) rotate(3deg); opacity: 1; }
+            100% { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; }
+        }
+
+        .popup-chit .popup-name {
+            position: relative;
+            z-index: 3;
+            font-weight: 800;
+            font-size: 1.55rem;
+            line-height: 1.15;
+            text-align: center;
+            color: #ffffff;
+            text-shadow:
+                0 2px 4px rgba(0, 0, 0, 0.95),
+                0 0 10px rgba(0, 0, 0, 0.6),
+                0 0 2px #000;
+            word-break: break-word;
+            width: 100%;
+            letter-spacing: 0.5px;
+            opacity: 0;
+            transform: scale(0.6);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .popup-chit::after {
+            content: "??";
+            position: absolute;
+            font-size: 2.3rem;
+            opacity: 0.9;
+            filter: drop-shadow(0 3px 4px rgba(0,0,0,0.5));
+            z-index: 4;
+            transition: opacity 0.3s;
+        }
+
+        .popup-chit.unfolded .popup-name { opacity: 1; transform: scale(1); }
+        .popup-chit.unfolded::after { opacity: 0; }
+        .popup-chit.unfolded {
+            box-shadow:
+                0 0 26px 6px rgba(255, 215, 0, 0.8),
+                0 18px 34px rgba(0, 0, 0, 0.75),
+                inset 0 0 22px rgba(255, 255, 255, 0.25);
+            border-color: #ffe680;
+        }
+
+        /* ---------- OK BUTTON ---------- */
+        #okBtn {
+            margin-top: 10px;
+            background: linear-gradient(180deg, #2ecc71, #27ae60);
+            color: #072a16;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 16px 70px;
+            border-radius: 60px;
+            border: 3px solid #a8ffcf;
+            cursor: pointer;
+            box-shadow: 0 9px 0 #17633a, 0 12px 26px rgba(0,0,0,0.6);
+            display: none;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+            pointer-events: auto;
+            z-index: 20;
+        }
+        #okBtn:active {
+            transform: translateY(6px);
+            box-shadow: 0 3px 0 #17633a, 0 12px 26px rgba(0,0,0,0.6);
+        }
+        #okBtn.visible { display: inline-block; animation: okPop 0.45s cubic-bezier(0.34,1.56,0.64,1); }
+        @keyframes okPop {
+            0%   { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1);   opacity: 1; }
+        }
+
+        /* ---------- CONFETTI ---------- */
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: 6;
+            animation: confettiPop 0.9s ease-out forwards;
+            opacity: 1;
+        }
+        @keyframes confettiPop {
+            0%   { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.4); opacity: 0; }
+        }
+
+        /* ---------- CONTROLS ---------- */
+        .controls {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 25px 0 10px;
+        }
+
+        button.main-btn {
+            background: #b8860b;
+            border: none;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            padding: 18px 44px;
+            border-radius: 60px;
+            color: #1e2b1a;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 9px 0 #6b4e1a, 0 10px 20px rgba(0,0,0,0.3);
+            transition: 0.1s ease;
+            border: 2px solid #ffd966;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        button.main-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 4px 0 #6b4e1a, 0 10px 20px rgba(0,0,0,0.3);
+        }
+        button.main-btn:disabled {
+            opacity: 0.5;
+            transform: translateY(4px);
+            box-shadow: 0 5px 0 #6b4e1a;
+            pointer-events: none;
+            filter: grayscale(0.6);
+        }
+
+        .remaining-info {
+            text-align: center;
+            color: #e9dbbd;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            background: #1e3a2b;
+            padding: 9px 28px;
+            border-radius: 50px;
+            border: 2px solid #daa520;
+            display: inline-block;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 600;
+        }
+        .highlight { color: #ffd966; font-weight: 800; font-size: 1.35rem; }
+
+        .footer {
+            margin-top: 18px;
+            color: #a7b89e;
+            font-size: 0.9rem;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        /* ============================================================
+           PICKED-BY TRACKER
+           ============================================================ */
+        .picked-tracker {
+            margin-top: 14px;
+            color: #cfe6d4;
+            font-size: 0.95rem;
+            text-align: center;
+            background: rgba(0,0,0,0.28);
+            border-radius: 40px;
+            padding: 8px 18px;
+            border: 1px solid rgba(212,175,55,0.45);
+            display: inline-block;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 100%;
+            line-height: 1.6;
+        }
+        .picked-tracker .chip {
+            display: inline-block;
+            background: #2d5a3b;
+            border: 1px solid #d4af37;
+            color: #f8f0d5;
+            font-weight: 700;
+            padding: 2px 12px;
+            border-radius: 30px;
+            margin: 2px 4px;
+            font-size: 0.85rem;
+        }
+        .picked-tracker .chip.done {
+            background: #6b1f1f;
+            border-color: #ff6b6b;
+            text-decoration: line-through;
+            opacity: 0.75;
+        }
+
+        @media (max-width: 900px) {
+            .banner { height: 210px; }
+            .banner-scene { height: 145px; }
+            .banner h1 { font-size: 2.9rem; margin-top: 40px; }
+            .banner-star { font-size: 3rem; top: -18px; }
+            .glass-bowl { height: 470px; }
+            .popup-chit { width: 132px; height: 164px; }
+            .popup-chit .popup-name { font-size: 1.3rem; }
+        }
+        @media (max-width: 700px) {
+            .banner { height: 180px; }
+            .banner-scene { height: 125px; }
+            .banner h1 { font-size: 2.1rem; letter-spacing: 3px; margin-top: 34px; }
+            .banner-star { font-size: 2.4rem; top: -16px; }
+            .banner-sub span { font-size: 0.85rem; }
+            .glass-bowl { height: 430px; }
+            .chit { width: 82px; height: 100px; padding: 6px 4px; }
+            .chit-name { font-size: 0.72rem; }
+            button.main-btn { font-size: 1rem; padding: 14px 22px; }
+            .popup-chit { width: 108px; height: 138px; }
+            .popup-chit .popup-name { font-size: 1.05rem; }
+            #okBtn { font-size: 1.1rem; padding: 13px 46px; }
+            .who-are-you { padding: 10px 14px; gap: 8px; }
+            #myNameSelect { font-size: 0.95rem; min-width: 150px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="snowContainer"></div>
+
+    <div class="container">
+        <!-- ================= CHRISTMAS BANNER ================= -->
+        <header class="banner" id="banner">
+            <div class="banner-star">?</div>
+
+            <!-- Santa, Snowman, Trees scene -->
+            <div class="banner-scene">
+                <svg viewBox="0 0 1100 170" preserveAspectRatio="xMidYMax meet">
+                    <!-- ===== LEFT: SANTA CLAUS ===== -->
+                    <g transform="translate(110, 18)">
+                        <!-- Santa body / coat -->
+                        <ellipse cx="60" cy="118" rx="34" ry="30" fill="#c62828"/>
+                        <!-- coat trim -->
+                        <rect x="28" y="108" width="64" height="9" rx="4" fill="#f5f5f5"/>
+                        <!-- belt -->
+                        <rect x="30" y="98" width="60" height="8" rx="3" fill="#222"/>
+                        <rect x="55" y="96" width="10" height="12" rx="2" fill="#ffd54f"/>
+                        <!-- head -->
+                        <circle cx="60" cy="70" r="22" fill="#ffcc99"/>
+                        <!-- beard -->
+                        <ellipse cx="60" cy="86" rx="20" ry="16" fill="#f5f5f5"/>
+                        <!-- mustache -->
+                        <ellipse cx="60" cy="80" rx="10" ry="4" fill="#f5f5f5"/>
+                        <!-- eyes -->
+                        <circle cx="52" cy="68" r="2.2" fill="#222"/>
+                        <circle cx="68" cy="68" r="2.2" fill="#222"/>
+                        <!-- cheeks -->
+                        <circle cx="48" cy="75" r="3.5" fill="#ff9999" opacity="0.7"/>
+                        <circle cx="72" cy="75" r="3.5" fill="#ff9999" opacity="0.7"/>
+                        <!-- hat -->
+                        <path d="M36,58 Q60,30 84,58 L84,64 L36,64 Z" fill="#c62828"/>
+                        <rect x="34" y="60" width="52" height="7" rx="3" fill="#f5f5f5"/>
+                        <circle cx="84" cy="40" r="6" fill="#f5f5f5"/>
+                        <!-- arms -->
+                        <line x1="30" y1="100" x2="14" y2="112" stroke="#c62828" stroke-width="7" stroke-linecap="round"/>
+                        <line x1="90" y1="100" x2="106" y2="112" stroke="#c62828" stroke-width="7" stroke-linecap="round"/>
+                        <circle cx="14" cy="112" r="4" fill="#f5f5f5"/>
+                        <circle cx="106" cy="112" r="4" fill="#f5f5f5"/>
+                        <!-- boots -->
+                        <ellipse cx="46" cy="146" rx="12" ry="6" fill="#222"/>
+                        <ellipse cx="74" cy="146" rx="12" ry="6" fill="#222"/>
+                    </g>
+
+                    <!-- ===== CENTER: TREES ===== -->
+                    <g>
+                        <!-- tree 1 -->
+                        <polygon points="340,170 385,80 430,170" fill="#0d3b14" opacity="0.95"/>
+                        <polygon points="325,170 385,105 445,170" fill="#0f4a18" opacity="0.95"/>
+                        <rect x="380" y="165" width="10" height="8" fill="#3b2a1a"/>
+                        <!-- tree 2 (tall) -->
+                        <polygon points="530,170 590,50 650,170" fill="#0d3b14" opacity="0.95"/>
+                        <polygon points="512,170 590,85 668,170" fill="#0f4a18" opacity="0.95"/>
+                        <polygon points="494,170 590,120 686,170" fill="#125a1e" opacity="0.95"/>
+                        <rect x="583" y="165" width="14" height="8" fill="#3b2a1a"/>
+                        <!-- tree 3 -->
+                        <polygon points="720,170 765,80 810,170" fill="#0d3b14" opacity="0.95"/>
+                        <polygon points="705,170 765,105 825,170" fill="#0f4a18" opacity="0.95"/>
+                        <rect x="760" y="165" width="10" height="8" fill="#3b2a1a"/>
+                    </g>
+
+                    <!-- ===== RIGHT: SNOWMAN ===== -->
+                    <g transform="translate(900, 58)">
+                        <!-- bottom ball -->
+                        <circle cx="60" cy="100" r="30" fill="#ffffff" stroke="#dfe9f2" stroke-width="2"/>
+                        <!-- middle ball -->
+                        <circle cx="60" cy="58" r="22" fill="#ffffff" stroke="#dfe9f2" stroke-width="2"/>
+                        <!-- head -->
+                        <circle cx="60" cy="25" r="16" fill="#ffffff" stroke="#dfe9f2" stroke-width="2"/>
+                        <!-- scarf -->
+                        <rect x="42" y="40" width="36" height="8" rx="4" fill="#c62828"/>
+                        <rect x="70" y="42" width="8" height="22" rx="4" fill="#c62828"/>
+                        <!-- hat -->
+                        <rect x="44" y="10" width="32" height="6" rx="3" fill="#222"/>
+                        <rect x="52" y="-4" width="16" height="16" fill="#222"/>
+                        <!-- eyes -->
+                        <circle cx="54" cy="22" r="2.2" fill="#222"/>
+                        <circle cx="66" cy="22" r="2.2" fill="#222"/>
+                        <!-- carrot nose -->
+                        <polygon points="60,27 78,30 60,33" fill="#ff8c42"/>
+                        <!-- smile -->
+                        <path d="M52,36 Q60,42 68,36" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round"/>
+                        <!-- buttons -->
+                        <circle cx="60" cy="56" r="2.6" fill="#222"/>
+                        <circle cx="60" cy="68" r="2.6" fill="#222"/>
+                        <circle cx="60" cy="80" r="2.6" fill="#222"/>
+                        <!-- arms (twigs) -->
+                        <line x1="38" y1="58" x2="14" y2="44" stroke="#5a3e1a" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="82" y1="58" x2="106" y2="44" stroke="#5a3e1a" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="14" y1="44" x2="8" y2="36" stroke="#5a3e1a" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="106" y1="44" x2="112" y2="36" stroke="#5a3e1a" stroke-width="2" stroke-linecap="round"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- snowy ground -->
+            <div class="banner-snow"></div>
+
+            <!-- title -->
+            <h1>SECRET SANTA</h1>
+            <div class="banner-sub">
+                <span>7 Colours · 7 Names · One Magical Pick</span>
+            </div>
+        </header>
+        <!-- ==================================================== -->
+
+        <!-- ===== WHO ARE YOU? ===== -->
+        <div class="who-are-you">
+            <label for="myNameSelect">?? I am:</label>
+            <select id="myNameSelect">
+                <option value="">— select your name —</option>
+            </select>
+            <span class="who-msg" id="whoMsg">Pick your name first!</span>
+        </div>
+
+        <div class="glass-bowl" id="glassBowl">
+            <div class="bowl-label">? CHIT BOWL ?</div>
+            <div class="chits-grid" id="chitsGrid"></div>
+        </div>
+
+        <div class="remaining-info" id="remainingInfo"></div>
+
+        <div class="picked-tracker" id="pickedTracker"></div>
+
+        <div class="controls">
+            <button id="shuffleBtn" class="main-btn">?? SHUFFLE CHITS</button>
+            <button id="pickBtn" class="main-btn">?? PICK</button>
+        </div>
+
+        <div class="footer">
+            ? Select your name, then click "PICK" — you can pick only ONCE and never your own name ?
+        </div>
+    </div>
+
+    <div id="popupLayer">
+        <div id="popupChitsWrap"></div>
+        <button id="okBtn">OK ?</button>
+    </div>
+
+    <script>
+        (function() {
+            const COLORS = [
+                { name: 'Crimson',    hex: '#DC143C' },
+                { name: 'Evergreen',  hex: '#2E8B57' },
+                { name: 'Gold',       hex: '#FFD700' },
+                { name: 'Royal Blue', hex: '#4169E1' },
+                { name: 'Snow White', hex: '#F0F0F0' },
+                { name: 'Plum',       hex: '#8E4585' },
+                { name: 'Tangerine',  hex: '#FF8C42' }
+            ];
+
+            const NAMES = ['Shuchita', 'Rajat', 'Archana', 'Rishabh', 'Vaishnavi', 'Ankur', 'Sabal'];
+
+            let chits = [];
+            let pickInProgress = false;
+            let myName = '';
+            const alreadyPicked = new Set();
+
+            const grid          = document.getElementById('chitsGrid');
+            const glassBowl     = document.getElementById('glassBowl');
+            const remainingSpan = document.getElementById('remainingInfo');
+            const shuffleBtn    = document.getElementById('shuffleBtn');
+            const pickBtn       = document.getElementById('pickBtn');
+            const popupLayer    = document.getElementById('popupLayer');
+            const popupChitsWrap= document.getElementById('popupChitsWrap');
+            const okBtn         = document.getElementById('okBtn');
+            const myNameSelect  = document.getElementById('myNameSelect');
+            const whoMsg        = document.getElementById('whoMsg');
+            const pickedTracker = document.getElementById('pickedTracker');
+
+            function generateChits() {
+                const arr = [];
+                for (let c = 0; c < COLORS.length; c++) {
+                    for (let n = 0; n < NAMES.length; n++) {
+                        arr.push({ colorIndex: c, name: NAMES[n], eliminated: false, revealed: false });
+                    }
+                }
+                return arr;
+            }
+
+            function shuffleArray(a) {
+                for (let i = a.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [a[i], a[j]] = [a[j], a[i]];
+                }
+                return a;
+            }
+
+            function adjustBrightness(hex, p) {
+                let r = parseInt(hex.slice(1, 3), 16);
+                let g = parseInt(hex.slice(3, 5), 16);
+                let b = parseInt(hex.slice(5, 7), 16);
+                r = Math.max(0, Math.min(255, r + p));
+                g = Math.max(0, Math.min(255, g + p));
+                b = Math.max(0, Math.min(255, b + p));
+                return `rgb(${r}, ${g}, ${b})`;
+            }
+
+            function scatterChits() {
+                const bowlRect = glassBowl.getBoundingClientRect();
+                const bowlW = bowlRect.width;
+                const bowlH = bowlRect.height;
+                const padX = 55, padTop = 70, padBottom = 60;
+                const usableW = Math.max(120, bowlW - padX * 2);
+                const usableH = Math.max(120, bowlH - padTop - padBottom);
+                chits.forEach((chit) => {
+                    chit.posX = padX + Math.random() * usableW;
+                    chit.posY = padTop + Math.random() * usableH;
+                    chit.rot = (Math.random() * 44) - 22;
+                });
+            }
+
+            function positionChitElement(el, chit) {
+                el.style.left = chit.posX + 'px';
+                el.style.top  = chit.posY + 'px';
+                el.style.setProperty('--rot', chit.rot + 'deg');
+                el.style.transform = `translate(-50%, -50%) rotate(${chit.rot}deg)`;
+                el.style.animationDelay = (Math.random() * 3) + 's';
+            }
+
+            function updateRemainingInfo() {
+                const total = chits.length;
+                const eliminated = chits.filter(c => c.eliminated).length;
+                const remainingChits = total - eliminated;
+                const peopleLeft = NAMES.length - alreadyPicked.size;
+                if (remainingChits === 0 || peopleLeft <= 0) {
+                    remainingSpan.innerHTML = `?? ALL DONE! Everyone has picked ??`;
+                } else {
+                    remainingSpan.innerHTML = `?? <span class="highlight">${peopleLeft}</span> ${peopleLeft === 1 ? 'person' : 'people'} left to pick`;
+                }
+            }
+
+            function updatePickedTracker() {
+                pickedTracker.innerHTML = '';
+                const label = document.createElement('span');
+                label.textContent = '?? Picked already: ';
+                label.style.color = '#d4af37';
+                label.style.fontWeight = '700';
+                pickedTracker.appendChild(label);
+                NAMES.forEach(name => {
+                    const chip = document.createElement('span');
+                    chip.className = 'chip' + (alreadyPicked.has(name) ? ' done' : '');
+                    chip.textContent = name + (alreadyPicked.has(name) ? ' ?' : '');
+                    pickedTracker.appendChild(chip);
+                });
+            }
+
+            function renderChits() {
+                grid.innerHTML = '';
+                chits.forEach((chit) => {
+                    const colorObj = COLORS[chit.colorIndex];
+                    const div = document.createElement('div');
+                    div.className = 'chit';
+                    if (chit.eliminated) { div.classList.add('eliminated', 'revealed'); }
+                    else if (chit.revealed) { div.classList.add('revealed'); }
+                    else { div.classList.add('folded'); }
+                    div.style.backgroundColor = colorObj.hex;
+                    div.style.backgroundImage =
+                        `linear-gradient(145deg, ${adjustBrightness(colorObj.hex, 28)} 0%, ${colorObj.hex} 45%, ${adjustBrightness(colorObj.hex, -32)} 100%)`;
+                    const nameDiv = document.createElement('div');
+                    nameDiv.className = 'chit-name';
+                    nameDiv.textContent = chit.name;
+                    div.appendChild(nameDiv);
+                    div.title = `${colorObj.name} – ${chit.name}`;
+                    positionChitElement(div, chit);
+                    grid.appendChild(div);
+                });
+                updateRemainingInfo();
+            }
+
+            function burstConfetti(chitEl, colorHex) {
+                const pieceCount = 22;
+                const palette = [colorHex, '#FFD700', '#FFFFFF', '#FF4D4D', '#2ECC71', '#4DA6FF', '#FF9F43'];
+                for (let i = 0; i < pieceCount; i++) {
+                    const p = document.createElement('span');
+                    p.className = 'confetti-piece';
+                    p.style.left = (chitEl.offsetWidth / 2) + 'px';
+                    p.style.top  = (chitEl.offsetHeight / 2) + 'px';
+                    const angle = Math.random() * Math.PI * 2;
+                    const dist  = 60 + Math.random() * 110;
+                    p.style.setProperty('--tx', (Math.cos(angle) * dist) + 'px');
+                    p.style.setProperty('--ty', (Math.sin(angle) * dist - 30) + 'px');
+                    p.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+                    p.style.background = palette[Math.floor(Math.random() * palette.length)];
+                    if (Math.random() > 0.5) p.style.borderRadius = '50%';
+                    p.style.width = (6 + Math.random() * 8) + 'px';
+                    p.style.height = (6 + Math.random() * 8) + 'px';
+                    p.style.animationDuration = (0.7 + Math.random() * 0.5) + 's';
+                    chitEl.appendChild(p);
+                    setTimeout(() => p.remove(), 1400);
+                }
+            }
+
+            function waitForOk() {
+                return new Promise((resolve) => {
+                    okBtn.classList.add('visible');
+                    const handler = () => {
+                        okBtn.classList.remove('visible');
+                        okBtn.removeEventListener('click', handler);
+                        resolve();
+                    };
+                    okBtn.addEventListener('click', handler);
+                });
+            }
+
+            function refreshSelectOptions() {
+                [...myNameSelect.options].forEach(opt => {
+                    if (!opt.value) return;
+                    if (alreadyPicked.has(opt.value)) {
+                        opt.disabled = true;
+                        opt.textContent = opt.value + ' (already picked)';
+                    } else {
+                        opt.disabled = false;
+                        opt.textContent = opt.value;
+                    }
+                });
+            }
+
+            async function pick() {
+                if (pickInProgress) return;
+                if (!myName) {
+                    whoMsg.textContent = '?? Please select your name first!';
+                    whoMsg.style.color = '#ff6b6b';
+                    myNameSelect.focus();
+                    return;
+                }
+                if (alreadyPicked.has(myName)) {
+                    whoMsg.textContent = `? ${myName} has already picked! No repeats allowed.`;
+                    whoMsg.style.color = '#ff6b6b';
+                    pickBtn.disabled = true;
+                    return;
+                }
+                const activeByColor = COLORS.map((_, ci) =>
+                    chits.map((ch, idx) => ({ ch, idx }))
+                         .filter(({ ch }) => ch.colorIndex === ci && !ch.eliminated && ch.name !== myName)
+                );
+                if (activeByColor.some(arr => arr.length === 0)) {
+                    whoMsg.textContent = '?? No valid chits left for you to pick!';
+                    whoMsg.style.color = '#ff6b6b';
+                    return;
+                }
+                pickInProgress = true;
+                pickBtn.disabled = true;
+                shuffleBtn.disabled = true;
+                myNameSelect.disabled = true;
+
+                const picked = activeByColor.map(arr => {
+                    const item = arr[Math.floor(Math.random() * arr.length)];
+                    return { ...item, color: COLORS[item.ch.colorIndex] };
+                });
+
+                popupChitsWrap.innerHTML = '';
+                okBtn.classList.remove('visible');
+                popupLayer.classList.add('active');
+
+                picked.forEach((item, i) => {
+                    const el = document.createElement('div');
+                    el.className = 'popup-chit';
+                    el.style.setProperty('--delay', (i * 0.09) + 's');
+                    el.style.backgroundColor = item.color.hex;
+                    el.style.backgroundImage =
+                        `linear-gradient(145deg, ${adjustBrightness(item.color.hex, 28)} 0%, ${item.color.hex} 45%, ${adjustBrightness(item.color.hex, -32)} 100%)`;
+                    const nm = document.createElement('div');
+                    nm.className = 'popup-name';
+                    nm.textContent = item.ch.name;
+                    el.appendChild(nm);
+                    popupChitsWrap.appendChild(el);
+                });
+
+                await new Promise(r => setTimeout(r, 780));
+
+                const popupChits = [...popupChitsWrap.querySelectorAll('.popup-chit')];
+                for (let i = 0; i < popupChits.length; i++) {
+                    const el = popupChits[i];
+                    const item = picked[i];
+                    el.classList.add('unfolded');
+                    burstConfetti(el, item.color.hex);
+                    await new Promise(r => setTimeout(r, 260));
+                }
+
+                await waitForOk();
+
+                popupLayer.classList.remove('active');
+                await new Promise(r => setTimeout(r, 350));
+                popupChitsWrap.innerHTML = '';
+
+                picked.forEach(item => {
+                    chits[item.idx].eliminated = true;
+                    chits[item.idx].revealed = true;
+                });
+                alreadyPicked.add(myName);
+                updatePickedTracker();
+                renderChits();
+
+                myNameSelect.disabled = false;
+                myNameSelect.value = '';
+                myName = '';
+                refreshSelectOptions();
+
+                const allPicked = alreadyPicked.size >= NAMES.length;
+                if (allPicked) {
+                    whoMsg.textContent = '?? Everyone has picked! Game over ??';
+                    whoMsg.style.color = '#ffd966';
+                    pickBtn.disabled = true;
+                    myNameSelect.disabled = true;
+                } else {
+                    whoMsg.textContent = '?? Next person: select your name';
+                    whoMsg.style.color = '#ffd966';
+                    pickBtn.disabled = true;
+                }
+                shuffleBtn.disabled = false;
+                pickInProgress = false;
+                updateRemainingInfo();
+            }
+
+            function shuffleChits() {
+                chits = shuffleArray(chits);
+                scatterChits();
+                renderChits();
+            }
+
+            function createSnowflakes() {
+                const snowContainer = document.getElementById('snowContainer');
+                for (let i = 0; i < 50; i++) {
+                    const f = document.createElement('div');
+                    f.classList.add('snowflake');
+                    f.innerHTML = ['?', '?', '?', '?', '?'][Math.floor(Math.random() * 5)];
+                    f.style.left = Math.random() * 100 + '%';
+                    f.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                    f.style.animationDelay = Math.random() * 5 + 's';
+                    f.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                    f.style.opacity = Math.random() * 0.6 + 0.3;
+                    snowContainer.appendChild(f);
+                }
+            }
+
+            function createBannerFlakes() {
+                const banner = document.getElementById('banner');
+                if (!banner) return;
+                const flakeChars = ['?', '?', '?', '•', '·'];
+                for (let i = 0; i < 14; i++) {
+                    const f = document.createElement('span');
+                    f.className = 'banner-flake';
+                    f.textContent = flakeChars[Math.floor(Math.random() * flakeChars.length)];
+                    f.style.left = (Math.random() * 100) + '%';
+                    f.style.fontSize = (0.7 + Math.random() * 1.1) + 'rem';
+                    f.style.animationDuration = (4 + Math.random() * 5) + 's';
+                    f.style.animationDelay = (Math.random() * 6) + 's';
+                    f.style.opacity = (0.4 + Math.random() * 0.5);
+                    banner.appendChild(f);
+                }
+            }
+
+            function populateSelect() {
+                NAMES.forEach(name => {
+                    const opt = document.createElement('option');
+                    opt.value = name;
+                    opt.textContent = name;
+                    myNameSelect.appendChild(opt);
+                });
+
+                myNameSelect.addEventListener('change', () => {
+                    myName = myNameSelect.value;
+                    if (!myName) {
+                        whoMsg.textContent = 'Pick your name first!';
+                        whoMsg.style.color = '#ffd966';
+                        pickBtn.disabled = true;
+                        return;
+                    }
+                    if (alreadyPicked.has(myName)) {
+                        whoMsg.textContent = `? ${myName} has already picked! No repeats allowed.`;
+                        whoMsg.style.color = '#ff6b6b';
+                        pickBtn.disabled = true;
+                        return;
+                    }
+                    whoMsg.textContent = `? Picking as: ${myName}`;
+                    whoMsg.style.color = '#ffd966';
+                    const anyActive = chits.some(c => !c.eliminated);
+                    const allPicked = alreadyPicked.size >= NAMES.length;
+                    pickBtn.disabled = !anyActive || allPicked;
+                });
+            }
+
+            function init() {
+                populateSelect();
+                chits = generateChits();
+                chits = shuffleArray(chits);
+                requestAnimationFrame(() => {
+                    scatterChits();
+                    renderChits();
+                });
+                updatePickedTracker();
+                updateRemainingInfo();
+                pickBtn.disabled = true;
+                shuffleBtn.addEventListener('click', shuffleChits);
+                pickBtn.addEventListener('click', pick);
+                createSnowflakes();
+                createBannerFlakes();
+                window.addEventListener('resize', () => {
+                    if (chits.length) {
+                        scatterChits();
+                        renderChits();
+                    }
+                });
+            }
+
+            init();
+        })();
+    </script>
+</body>
+</html>
