@@ -7,19 +7,8 @@
     <title>Secret Santa - Christmas Chits</title>
     <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Quicksand:wght@500;700;800&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        html, body {
-            width: 100%;
-            min-height: 100%;
-            overflow-x: hidden;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
         body {
             min-height: 100vh;
             display: flex;
@@ -37,71 +26,48 @@
         }
 
         /* ---------- CSS SNOWFALL ---------- */
-        #snowContainer {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 1;
-            overflow: hidden;
-        }
+        #snowContainer { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
         .snow-dot {
-            position: absolute;
-            top: -12px;
-            border-radius: 50%;
-            background: radial-gradient(circle, #ffffff 0%, rgba(255,255,255,0.65) 70%, transparent 100%);
-            box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+            position: absolute; top: -12px; border-radius: 50%;
+            background: radial-gradient(circle, #fff 0%, rgba(255,255,255,0.65) 70%, transparent 100%);
+            box-shadow: 0 0 6px rgba(255,255,255,0.9);
             animation: snowFall linear infinite;
         }
         @keyframes snowFall {
-            0%   { transform: translateY(-10px) translateX(0px); opacity: 0; }
-            12%  { opacity: 0.95; }
-            88%  { opacity: 0.95; }
+            0% { transform: translateY(-10px) translateX(0); opacity: 0; }
+            12% { opacity: 0.95; }
+            88% { opacity: 0.95; }
             100% { transform: translateY(105vh) translateX(35px); opacity: 0; }
         }
 
         /* ---------- MAIN CARD ---------- */
         .container {
-            max-width: 1020px;
-            width: 100%;
+            max-width: 1020px; width: 100%;
             background: rgba(10, 30, 20, 0.74);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
             border-radius: 42px 42px 28px 28px;
             padding: 0 16px 32px;
-            box-shadow:
-                0 22px 48px rgba(0, 0, 0, 0.88),
-                0 0 0 2px #2d5a3b,
-                0 0 0 5px #0b2214;
+            box-shadow: 0 22px 48px rgba(0,0,0,0.88), 0 0 0 2px #2d5a3b, 0 0 0 5px #0b2214;
             border: 2px solid #d4af37;
-            position: relative;
-            z-index: 10;
+            position: relative; z-index: 10;
         }
 
         /* ============================================================
            SVG CHRISTMAS BANNER
            ============================================================ */
         .banner {
-            position: relative;
-            margin: 0 -16px 20px;
-            height: 220px;
+            position: relative; margin: 0 -16px 20px; height: 220px;
             border-radius: 40px 40px 0 0;
             background:
                 radial-gradient(circle at 50% 15%, rgba(255, 235, 160, 0.30) 0%, transparent 50%),
                 radial-gradient(circle at 15% 85%, rgba(200, 30, 30, 0.48) 0%, transparent 50%),
                 radial-gradient(circle at 85% 85%, rgba(30, 130, 70, 0.48) 0%, transparent 50%),
                 linear-gradient(165deg, #4a0404 0%, #8b0000 28%, #154d1b 72%, #0a2e10 100%);
-            box-shadow:
-                inset 0 -10px 25px rgba(0,0,0,0.65),
-                inset 0 6px 16px rgba(255,255,255,0.12),
-                0 10px 24px rgba(0,0,0,0.65);
-            overflow: hidden;
-            text-align: center;
+            box-shadow: inset 0 -10px 25px rgba(0,0,0,0.65), inset 0 6px 16px rgba(255,255,255,0.12), 0 10px 24px rgba(0,0,0,0.65);
+            overflow: hidden; text-align: center;
         }
-
         .banner::before {
-            content: "";
-            position: absolute;
-            inset: 0;
+            content: ""; position: absolute; inset: 0;
             background-image:
                 radial-gradient(2px 2px at 25px 35px, #fff, transparent),
                 radial-gradient(2px 2px at 85px 75px, rgba(255,255,255,0.85), transparent),
@@ -111,186 +77,95 @@
                 radial-gradient(1.5px 1.5px at 340px 70px, rgba(255,255,255,0.8), transparent),
                 radial-gradient(1.5px 1.5px at 420px 40px, #fff, transparent),
                 radial-gradient(2px 2px at 490px 80px, rgba(255,255,255,0.75), transparent);
-            background-repeat: repeat;
-            background-size: 520px 120px;
-            opacity: 0.65;
-            animation: twinkleStars 3.5s ease-in-out infinite alternate;
-            pointer-events: none;
-            z-index: 1;
+            background-repeat: repeat; background-size: 520px 120px;
+            opacity: 0.65; animation: twinkleStars 3.5s ease-in-out infinite alternate;
+            pointer-events: none; z-index: 1;
         }
-        @keyframes twinkleStars {
-            from { opacity: 0.35; }
-            to   { opacity: 0.75; }
-        }
+        @keyframes twinkleStars { from { opacity: 0.35; } to { opacity: 0.75; } }
 
         .banner-star {
-            position: absolute;
-            top: -8px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 48px;
-            height: 48px;
-            z-index: 6;
-            animation: starPulse 1.8s infinite alternate ease-in-out;
-            pointer-events: none;
+            position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+            width: 48px; height: 48px; z-index: 6;
+            animation: starPulse 1.8s infinite alternate ease-in-out; pointer-events: none;
         }
-        .banner-star svg {
-            width: 100%;
-            height: 100%;
-            filter: drop-shadow(0 0 10px #ffd966) drop-shadow(0 0 22px #ff9900);
-        }
+        .banner-star svg { width: 100%; height: 100%; filter: drop-shadow(0 0 10px #ffd966) drop-shadow(0 0 22px #ff9900); }
         @keyframes starPulse {
             from { transform: translateX(-50%) scale(0.92); opacity: 0.85; }
-            to   { transform: translateX(-50%) scale(1.10); opacity: 1; }
+            to { transform: translateX(-50%) scale(1.10); opacity: 1; }
         }
 
         .banner h1 {
-            position: relative;
-            z-index: 6;
+            position: relative; z-index: 6;
             font-family: 'Mountains of Christmas', cursive;
-            font-size: 2.85rem;
-            color: #fffbe8;
-            margin: 40px 0 0;
-            letter-spacing: 4px;
-            font-weight: 700;
-            text-shadow:
-                0 0 10px #ffd966,
-                0 2px 0 #7a0a0a,
-                0 4px 0 #4d0404,
-                0 6px 14px rgba(0,0,0,0.85);
+            font-size: 2.85rem; color: #fffbe8; margin: 40px 0 0;
+            letter-spacing: 4px; font-weight: 700;
+            text-shadow: 0 0 10px #ffd966, 0 2px 0 #7a0a0a, 0 4px 0 #4d0404, 0 6px 14px rgba(0,0,0,0.85);
         }
-
         .banner-sub {
-            position: relative;
-            z-index: 6;
-            display: inline-block;
-            margin-top: 8px;
-            padding: 5px 20px;
-            border-radius: 40px;
-            background: rgba(0,0,0,0.42);
+            position: relative; z-index: 6; display: inline-block; margin-top: 8px;
+            padding: 5px 20px; border-radius: 40px; background: rgba(0,0,0,0.42);
             border: 1.5px solid rgba(255,215,0,0.7);
             box-shadow: inset 0 2px 5px rgba(255,255,255,0.12), 0 4px 10px rgba(0,0,0,0.5);
         }
-        .banner-sub span {
-            color: #ffeeb0;
-            font-weight: 700;
-            font-size: 0.9rem;
-            letter-spacing: 0.8px;
-        }
+        .banner-sub span { color: #ffeeb0; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.8px; }
 
-        .banner-scene {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 152px;
-            z-index: 3;
-            pointer-events: none;
-        }
-        .banner-scene svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
+        .banner-scene { position: absolute; bottom: 0; left: 0; width: 100%; height: 152px; z-index: 3; pointer-events: none; }
+        .banner-scene svg { width: 100%; height: 100%; display: block; }
 
         .banner-flake {
-            position: absolute;
-            border-radius: 50%;
-            background: #fff;
-            box-shadow: 0 0 5px #fff;
-            z-index: 4;
-            pointer-events: none;
+            position: absolute; border-radius: 50%; background: #fff;
+            box-shadow: 0 0 5px #fff; z-index: 4; pointer-events: none;
             animation: bannerFlakeFall linear infinite;
         }
         @keyframes bannerFlakeFall {
-            0%   { transform: translateY(-20px); opacity: 0; }
-            15%  { opacity: 0.9; }
-            85%  { opacity: 0.9; }
+            0% { transform: translateY(-20px); opacity: 0; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.9; }
             100% { transform: translateY(230px); opacity: 0; }
         }
 
         /* ============================================================
-           USER SELECTOR (ONE DEVICE = ONE USER LOCK)
+           USER SELECTOR + DEVICE LOCK
            ============================================================ */
         .who-are-you {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin: 0 auto 18px;
-            padding: 10px 16px;
-            background: rgba(36, 78, 48, 0.65);
-            border: 2px solid #d4af37;
-            border-radius: 50px;
+            display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+            margin: 0 auto 14px; padding: 10px 16px;
+            background: rgba(36, 78, 48, 0.65); border: 2px solid #d4af37; border-radius: 50px;
             box-shadow: 0 5px 0 #0c2214, inset 0 0 15px rgba(255,215,0,0.15);
             max-width: 680px;
         }
-        .who-are-you label {
-            color: #f8f0d5;
-            font-weight: 800;
-            font-size: 1rem;
-            white-space: nowrap;
-        }
+        .who-are-you label { color: #f8f0d5; font-weight: 800; font-size: 1rem; white-space: nowrap; }
         #myNameSelect {
-            font-family: 'Quicksand', sans-serif;
-            font-weight: 700;
-            font-size: 1rem;
-            padding: 10px 16px;
-            border-radius: 35px;
-            border: 2px solid #ffd966;
-            background: #fdf6e3;
-            color: #2f1f0f;
-            cursor: pointer;
-            outline: none;
-            box-shadow: 0 4px 0 #6b4e1a;
-            min-width: 170px;
-            min-height: 44px;
+            font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 1rem;
+            padding: 10px 16px; border-radius: 35px; border: 2px solid #ffd966;
+            background: #fdf6e3; color: #2f1f0f; cursor: pointer; outline: none;
+            box-shadow: 0 4px 0 #6b4e1a; min-width: 170px; min-height: 44px;
         }
         #myNameSelect:disabled { opacity: 0.6; cursor: not-allowed; }
-
         .who-msg {
-            color: #ffd966;
-            font-weight: 700;
-            font-size: 0.9rem;
-            background: rgba(0,0,0,0.42);
-            padding: 6px 14px;
-            border-radius: 30px;
-            white-space: nowrap;
+            color: #ffd966; font-weight: 700; font-size: 0.9rem;
+            background: rgba(0,0,0,0.42); padding: 6px 14px; border-radius: 30px; white-space: nowrap;
         }
 
-        /* ---------- DEVICE LOCK BANNER ---------- */
         .device-lock-banner {
-            display: none;
-            margin: 0 auto 16px;
-            padding: 10px 18px;
-            background: rgba(178, 34, 34, 0.25);
-            border: 1.5px solid #ff6b6b;
-            border-radius: 40px;
-            color: #ffd6d6;
-            font-weight: 700;
-            font-size: 0.92rem;
-            text-align: center;
-            max-width: 680px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+            display: none; margin: 0 auto 14px; padding: 10px 18px;
+            background: rgba(178, 34, 34, 0.25); border: 1.5px solid #ff6b6b; border-radius: 40px;
+            color: #ffd6d6; font-weight: 700; font-size: 0.92rem; text-align: center;
+            max-width: 680px; box-shadow: 0 4px 12px rgba(0,0,0,0.45);
         }
         .device-lock-banner.visible { display: block; }
 
         /* ============================================================
-           GLASS BOWL & FULL-COLOUR PAPER CHITS
+           GLASS BOWL & CHITS
            ============================================================ */
         .glass-bowl {
-            position: relative;
-            width: 100%;
-            height: 440px;
-            margin: 8px auto 20px;
+            position: relative; width: 100%; height: 440px; margin: 8px auto 20px;
             border-radius: 0 0 45% 45% / 0 0 28% 28%;
             background:
                 radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.03) 45%, transparent 70%),
                 radial-gradient(ellipse at 50% 110%, rgba(255,255,255,0.15) 0%, transparent 60%),
                 linear-gradient(180deg, rgba(160, 215, 255, 0.18) 0%, rgba(90, 150, 195, 0.12) 55%, rgba(45, 95, 135, 0.22) 100%);
-            border: 3px solid rgba(200, 240, 255, 0.65);
-            border-top: none;
+            border: 3px solid rgba(200, 240, 255, 0.65); border-top: none;
             box-shadow:
                 inset 0 -35px 55px rgba(0, 30, 60, 0.5),
                 inset 0 18px 35px rgba(255, 255, 255, 0.25),
@@ -299,229 +174,198 @@
             overflow: hidden;
         }
         .glass-bowl::before {
-            content: "";
-            position: absolute;
-            top: -12px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 96%;
-            height: 26px;
-            border-radius: 50%;
+            content: ""; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+            width: 96%; height: 26px; border-radius: 50%;
             background: linear-gradient(180deg, rgba(230, 250, 255, 0.6), rgba(150, 210, 240, 0.25));
             box-shadow: 0 5px 15px rgba(0,0,0,0.45), inset 0 2px 4px rgba(255,255,255,0.8);
-            border: 2px solid rgba(220, 245, 255, 0.75);
-            z-index: 5;
+            border: 2px solid rgba(220, 245, 255, 0.75); z-index: 5;
         }
         .glass-bowl::after {
-            content: "";
-            position: absolute;
-            top: 8%;
-            left: 6%;
-            width: 20%;
-            height: 58%;
+            content: ""; position: absolute; top: 8%; left: 6%; width: 20%; height: 58%;
             border-radius: 50%;
             background: linear-gradient(115deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.05) 55%, transparent 80%);
-            filter: blur(3px);
-            pointer-events: none;
-            z-index: 6;
+            filter: blur(3px); pointer-events: none; z-index: 6;
         }
 
         .bowl-label {
-            position: absolute;
-            top: -36px;
-            left: 50%;
-            transform: translateX(-50%);
+            position: absolute; top: -36px; left: 50%; transform: translateX(-50%);
             background: linear-gradient(180deg, #f3cf55, #b8860b);
-            color: #1a2617;
-            font-weight: 800;
-            padding: 5px 24px;
-            border-radius: 35px;
-            font-size: 1.05rem;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-            border: 2px solid #fff2a8;
-            box-shadow: 0 4px 0 #5a3e0e, 0 6px 14px rgba(0,0,0,0.6);
-            white-space: nowrap;
-            font-family: 'Mountains of Christmas', cursive;
-            z-index: 12;
+            color: #1a2617; font-weight: 800; padding: 5px 24px; border-radius: 35px;
+            font-size: 1.05rem; letter-spacing: 2.5px; text-transform: uppercase;
+            border: 2px solid #fff2a8; box-shadow: 0 4px 0 #5a3e0e, 0 6px 14px rgba(0,0,0,0.6);
+            white-space: nowrap; font-family: 'Mountains of Christmas', cursive; z-index: 12;
         }
 
-        .chits-grid {
-            position: absolute;
-            inset: 0;
-            z-index: 2;
-        }
+        .chits-grid { position: absolute; inset: 0; z-index: 2; }
 
         /* ---------- FULL-COLOUR PAPER CHIT ---------- */
         .chit {
-            position: absolute;
-            width: 88px;
-            height: 108px;
-            border-radius: 10px;
-            padding: 6px 5px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            user-select: none;
+            position: absolute; width: 88px; height: 108px; border-radius: 10px; padding: 6px 5px;
+            display: flex; align-items: center; justify-content: center; user-select: none;
             border: 2px solid rgba(255, 255, 255, 0.65);
-            box-shadow:
-                0 6px 10px rgba(0, 0, 0, 0.55),
-                inset 0 0 16px rgba(0, 0, 0, 0.22),
-                inset 0 2px 3px rgba(255, 255, 255, 0.4);
+            box-shadow: 0 6px 10px rgba(0,0,0,0.55), inset 0 0 16px rgba(0,0,0,0.22), inset 0 2px 3px rgba(255,255,255,0.4);
             transform-origin: center center;
             animation: gentleFloat 4s infinite alternate ease-in-out;
             transition: filter 0.4s ease, opacity 0.4s ease, box-shadow 0.4s ease;
             overflow: hidden;
         }
         .chit::before {
-            content: "";
-            position: absolute;
-            inset: 0;
+            content: ""; position: absolute; inset: 0;
             background:
                 repeating-linear-gradient(0deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 1px, transparent 1px, transparent 4px),
                 repeating-linear-gradient(90deg, rgba(0,0,0,0.07) 0px, rgba(0,0,0,0.07) 1px, transparent 1px, transparent 5px);
-            pointer-events: none;
-            z-index: 1;
+            pointer-events: none; z-index: 1;
         }
         @keyframes gentleFloat {
-            0%   { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+            0% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
             100% { transform: translateY(-5px) rotate(calc(var(--rot, 0deg) + 1.5deg)); }
         }
 
-        /* CSS Folded Envelope Icon (No emoji) */
+        /* Folded Envelope Icon (Pure CSS) */
         .chit.folded::after {
-            content: "";
-            position: absolute;
-            width: 32px;
-            height: 22px;
-            background-color: #fff9e6;
-            border: 2px solid #7a5440;
-            border-radius: 4px;
-            z-index: 4;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.45);
+            content: ""; position: absolute; width: 32px; height: 22px;
+            background-color: #fff9e6; border: 2px solid #7a5440; border-radius: 4px;
+            z-index: 4; box-shadow: 0 2px 5px rgba(0,0,0,0.45);
             background-image:
                 linear-gradient(135deg, transparent 46%, #7a5440 46%, #7a5440 54%, transparent 54%),
                 linear-gradient(225deg, transparent 46%, #7a5440 46%, #7a5440 54%, transparent 54%);
         }
-
         .chit-name {
-            position: relative;
-            z-index: 3;
-            font-weight: 800;
-            font-size: 0.85rem;
-            line-height: 1.15;
-            text-align: center;
-            color: #ffffff;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 5px rgba(0, 0, 0, 0.6);
-            word-break: break-word;
-            width: 100%;
-            opacity: 0;
-            transform: scale(0.7);
+            position: relative; z-index: 3; font-weight: 800; font-size: 0.85rem; line-height: 1.15;
+            text-align: center; color: #fff;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.95), 0 0 5px rgba(0,0,0,0.6);
+            word-break: break-word; width: 100%; opacity: 0; transform: scale(0.7);
             transition: opacity 0.35s ease, transform 0.35s ease;
         }
         .chit.revealed .chit-name { opacity: 1; transform: scale(1); }
         .chit.revealed::after { opacity: 0; }
         .chit.revealed {
             box-shadow: 0 0 16px 4px rgba(255, 215, 0, 0.85), 0 6px 12px rgba(0, 0, 0, 0.6);
-            border-color: #ffe680;
-            z-index: 3;
+            border-color: #ffe680; z-index: 3;
         }
-
         .chit.eliminated {
-            filter: grayscale(0.95) brightness(0.6);
-            opacity: 0.48;
-            animation-play-state: paused;
-            z-index: 1;
-            border-color: rgba(160, 160, 160, 0.5);
+            filter: grayscale(0.95) brightness(0.6); opacity: 0.48;
+            animation-play-state: paused; z-index: 1; border-color: rgba(160, 160, 160, 0.5);
         }
         .chit.eliminated .chit-name {
-            opacity: 1;
-            transform: scale(1);
-            text-decoration: line-through 2px rgba(139, 0, 0, 0.95);
-            color: #e6e6e6;
+            opacity: 1; transform: scale(1);
+            text-decoration: line-through 2px rgba(139, 0, 0, 0.95); color: #e6e6e6;
         }
         .chit.eliminated::after { opacity: 0; }
 
         /* ============================================================
-           POPUP OVERLAY FOR PICK 7 REVEAL
+           PERSONAL RESULT VIEW (After OK — replaces bowl for that user)
            ============================================================ */
-        #popupLayer {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 9999;
+        #resultView {
+            display: none;
+            width: 100%;
+            margin: 8px auto 16px;
+            padding: 20px 14px 24px;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(255, 230, 140, 0.18) 0%, transparent 60%),
+                linear-gradient(180deg, rgba(22, 60, 40, 0.85) 0%, rgba(10, 30, 20, 0.92) 100%);
+            border: 3px solid #d4af37;
+            border-radius: 26px;
+            box-shadow: inset 0 0 28px rgba(0,0,0,0.6), 0 14px 28px rgba(0,0,0,0.75);
+            text-align: center;
+        }
+        #resultView.visible { display: block; }
+
+        .result-title {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 1.9rem;
+            color: #ffe875;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.6), 0 2px 4px rgba(0,0,0,0.8);
+            margin-bottom: 4px;
+        }
+        .result-subtitle {
+            color: #d8ead8;
+            font-weight: 700;
+            font-size: 0.96rem;
+            margin-bottom: 18px;
+        }
+        .result-grid {
             display: flex;
-            flex-direction: column;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+        }
+        .result-chit {
+            width: 116px;
+            height: 146px;
+            border-radius: 12px;
+            border: 3px solid #fff2a8;
+            box-shadow: 0 0 18px rgba(255,215,0,0.55), 0 10px 20px rgba(0,0,0,0.7);
+            display: flex;
             align-items: center;
             justify-content: center;
-            gap: 20px;
-            padding: 16px;
-            opacity: 0;
-            transition: opacity 0.35s ease;
+            padding: 8px 6px;
+            position: relative;
+            overflow: hidden;
+            animation: resultPop 0.45s cubic-bezier(0.34,1.56,0.64,1) both;
+        }
+        .result-chit::before {
+            content: ""; position: absolute; inset: 0;
+            background:
+                repeating-linear-gradient(0deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 1px, transparent 1px, transparent 4px),
+                repeating-linear-gradient(90deg, rgba(0,0,0,0.07) 0px, rgba(0,0,0,0.07) 1px, transparent 1px, transparent 5px);
+            pointer-events: none;
+        }
+        .result-chit-name {
+            position: relative;
+            z-index: 2;
+            font-weight: 800;
+            font-size: 1.18rem;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.95), 0 0 4px #000;
+            word-break: break-word;
+        }
+        @keyframes resultPop {
+            0% { transform: scale(0.4) translateY(30px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        /* ============================================================
+           POPUP OVERLAY
+           ============================================================ */
+        #popupLayer {
+            position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 20px; padding: 16px; opacity: 0; transition: opacity 0.35s ease;
             background: radial-gradient(circle, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.28) 75%, rgba(0,0,0,0.0) 100%);
         }
         #popupLayer.active { opacity: 1; pointer-events: auto; }
-
         #popupChitsWrap {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 16px;
-            max-width: 100%;
+            display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+            gap: 16px; max-width: 100%;
         }
-
         .popup-chit {
-            width: 126px;
-            height: 160px;
-            border-radius: 12px;
-            border: 3px solid rgba(255, 255, 255, 0.75);
-            box-shadow:
-                0 14px 28px rgba(0, 0, 0, 0.8),
-                0 0 22px rgba(255, 215, 0, 0.6),
-                inset 0 0 18px rgba(0, 0, 0, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            padding: 10px 8px;
-            overflow: hidden;
-            transform: scale(0.2) translateY(300px) rotate(-15deg);
-            opacity: 0;
+            width: 126px; height: 160px; border-radius: 12px;
+            border: 3px solid rgba(255,255,255,0.75);
+            box-shadow: 0 14px 28px rgba(0,0,0,0.8), 0 0 22px rgba(255,215,0,0.6), inset 0 0 18px rgba(0,0,0,0.2);
+            display: flex; align-items: center; justify-content: center;
+            position: relative; padding: 10px 8px; overflow: hidden;
+            transform: scale(0.2) translateY(300px) rotate(-15deg); opacity: 0;
             animation: flyOut 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
             animation-delay: var(--delay, 0s);
         }
         @keyframes flyOut {
-            0%   { transform: scale(0.2) translateY(320px) rotate(-18deg); opacity: 0; }
-            65%  { transform: scale(1.1) translateY(-14px) rotate(3deg); opacity: 1; }
+            0% { transform: scale(0.2) translateY(320px) rotate(-18deg); opacity: 0; }
+            65% { transform: scale(1.1) translateY(-14px) rotate(3deg); opacity: 1; }
             100% { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; }
         }
-
         .popup-chit .popup-name {
-            position: relative;
-            z-index: 3;
-            font-weight: 800;
-            font-size: 1.3rem;
-            line-height: 1.15;
-            text-align: center;
-            color: #ffffff;
-            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95), 0 0 4px #000;
-            word-break: break-word;
-            width: 100%;
-            opacity: 0;
-            transform: scale(0.6);
+            position: relative; z-index: 3; font-weight: 800; font-size: 1.3rem; line-height: 1.15;
+            text-align: center; color: #fff;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.95), 0 0 4px #000;
+            word-break: break-word; width: 100%; opacity: 0; transform: scale(0.6);
             transition: opacity 0.4s ease, transform 0.4s ease;
         }
         .popup-chit::after {
-            content: "";
-            position: absolute;
-            width: 46px;
-            height: 34px;
-            background-color: #fff9e6;
-            border: 2px solid #7a5440;
-            border-radius: 5px;
-            z-index: 4;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.45);
+            content: ""; position: absolute; width: 46px; height: 34px;
+            background-color: #fff9e6; border: 2px solid #7a5440; border-radius: 5px;
+            z-index: 4; box-shadow: 0 3px 6px rgba(0,0,0,0.45);
             background-image:
                 linear-gradient(135deg, transparent 46%, #7a5440 46%, #7a5440 54%, transparent 54%),
                 linear-gradient(225deg, transparent 46%, #7a5440 46%, #7a5440 54%, transparent 54%);
@@ -537,138 +381,65 @@
         /* ---------- OK BUTTON ---------- */
         #okBtn {
             background: linear-gradient(180deg, #32d675, #1f9d55);
-            color: #052210;
-            font-family: 'Quicksand', sans-serif;
-            font-weight: 800;
-            font-size: 1.2rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            padding: 14px 54px;
-            border-radius: 50px;
-            border: 3px solid #b0ffd4;
-            cursor: pointer;
-            box-shadow: 0 7px 0 #125c30, 0 10px 22px rgba(0,0,0,0.65);
-            display: none;
-            pointer-events: auto;
-            z-index: 20;
-            min-height: 48px;
+            color: #052210; font-family: 'Quicksand', sans-serif; font-weight: 800;
+            font-size: 1.2rem; letter-spacing: 2px; text-transform: uppercase;
+            padding: 14px 54px; border-radius: 50px; border: 3px solid #b0ffd4;
+            cursor: pointer; box-shadow: 0 7px 0 #125c30, 0 10px 22px rgba(0,0,0,0.65);
+            display: none; pointer-events: auto; z-index: 20; min-height: 48px;
         }
-        #okBtn:active {
-            transform: translateY(5px);
-            box-shadow: 0 2px 0 #125c30, 0 10px 22px rgba(0,0,0,0.65);
-        }
-        #okBtn.visible {
-            display: inline-block;
-            animation: okPop 0.4s cubic-bezier(0.34,1.56,0.64,1);
-        }
-        @keyframes okPop {
-            0%   { transform: scale(0.5); opacity: 0; }
-            100% { transform: scale(1);   opacity: 1; }
-        }
+        #okBtn:active { transform: translateY(5px); box-shadow: 0 2px 0 #125c30, 0 10px 22px rgba(0,0,0,0.65); }
+        #okBtn.visible { display: inline-block; animation: okPop 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+        @keyframes okPop { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
         /* ---------- CONFETTI ---------- */
-        .confetti-piece {
-            position: absolute;
-            pointer-events: none;
-            z-index: 6;
-            animation: confettiPop 0.85s ease-out forwards;
-        }
+        .confetti-piece { position: absolute; pointer-events: none; z-index: 6; animation: confettiPop 0.85s ease-out forwards; }
         @keyframes confettiPop {
-            0%   { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+            0% { transform: translate(0,0) rotate(0deg) scale(1); opacity: 1; }
             100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.3); opacity: 0; }
         }
 
         /* ---------- CONTROLS ---------- */
-        .controls {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 14px;
-            margin: 18px 0 8px;
-        }
+        .controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin: 18px 0 8px; }
         button.main-btn {
-            background: linear-gradient(180deg, #e6b830, #b8860b);
-            border: 2px solid #ffd966;
-            font-family: 'Quicksand', sans-serif;
-            font-weight: 800;
-            font-size: 1.05rem;
-            padding: 14px 30px;
-            border-radius: 50px;
-            color: #1a2512;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            cursor: pointer;
+            background: linear-gradient(180deg, #e6b830, #b8860b); border: 2px solid #ffd966;
+            font-family: 'Quicksand', sans-serif; font-weight: 800; font-size: 1.05rem;
+            padding: 14px 30px; border-radius: 50px; color: #1a2512; letter-spacing: 1.5px;
+            text-transform: uppercase; cursor: pointer;
             box-shadow: 0 7px 0 #6b4e1a, 0 8px 16px rgba(0,0,0,0.35);
-            transition: 0.1s ease;
-            min-height: 48px;
+            transition: 0.1s ease; min-height: 48px;
         }
-        button.main-btn:active {
-            transform: translateY(4px);
-            box-shadow: 0 3px 0 #6b4e1a;
-        }
+        button.main-btn:active { transform: translateY(4px); box-shadow: 0 3px 0 #6b4e1a; }
         button.main-btn:disabled {
-            opacity: 0.45;
-            transform: translateY(3px);
-            box-shadow: 0 4px 0 #6b4e1a;
-            pointer-events: none;
-            filter: grayscale(0.6);
+            opacity: 0.45; transform: translateY(3px); box-shadow: 0 4px 0 #6b4e1a;
+            pointer-events: none; filter: grayscale(0.6);
         }
 
         .remaining-info {
-            text-align: center;
-            color: #e9dbbd;
-            font-size: 1.05rem;
-            margin-top: 10px;
-            background: #173626;
-            padding: 8px 22px;
-            border-radius: 40px;
-            border: 2px solid #daa520;
-            display: block;
-            width: fit-content;
-            margin-left: auto;
-            margin-right: auto;
-            font-weight: 700;
+            text-align: center; color: #e9dbbd; font-size: 1.05rem; margin-top: 10px;
+            background: #173626; padding: 8px 22px; border-radius: 40px;
+            border: 2px solid #daa520; display: block; width: fit-content;
+            margin-left: auto; margin-right: auto; font-weight: 700;
         }
         .highlight { color: #ffd966; font-weight: 800; font-size: 1.25rem; }
 
         .picked-tracker {
-            margin: 10px auto 0;
-            color: #cfe6d4;
-            font-size: 0.88rem;
-            text-align: center;
-            background: rgba(0,0,0,0.32);
-            border-radius: 35px;
-            padding: 7px 14px;
-            border: 1px solid rgba(212,175,55,0.45);
-            display: block;
-            width: fit-content;
-            max-width: 100%;
-            line-height: 1.6;
+            margin: 10px auto 0; color: #cfe6d4; font-size: 0.88rem; text-align: center;
+            background: rgba(0,0,0,0.32); border-radius: 35px; padding: 7px 14px;
+            border: 1px solid rgba(212,175,55,0.45); display: block; width: fit-content;
+            max-width: 100%; line-height: 1.6;
         }
         .picked-tracker .chip {
-            display: inline-block;
-            background: #254d33;
-            border: 1px solid #d4af37;
-            color: #f8f0d5;
-            font-weight: 700;
-            padding: 2px 10px;
-            border-radius: 25px;
-            margin: 2px 3px;
-            font-size: 0.8rem;
+            display: inline-block; background: #254d33; border: 1px solid #d4af37;
+            color: #f8f0d5; font-weight: 700; padding: 2px 10px; border-radius: 25px;
+            margin: 2px 3px; font-size: 0.8rem;
         }
         .picked-tracker .chip.done {
-            background: #6b1f1f;
-            border-color: #ff6b6b;
-            text-decoration: line-through;
-            opacity: 0.75;
+            background: #6b1f1f; border-color: #ff6b6b; text-decoration: line-through; opacity: 0.75;
         }
 
         .footer {
-            margin-top: 14px;
-            color: #a7b89e;
-            font-size: 0.82rem;
-            text-align: center;
-            letter-spacing: 0.5px;
+            margin-top: 14px; color: #a7b89e; font-size: 0.82rem;
+            text-align: center; letter-spacing: 0.5px;
         }
 
         @media (max-width: 700px) {
@@ -687,6 +458,9 @@
             .who-are-you { padding: 8px 12px; gap: 8px; }
             #myNameSelect { font-size: 0.95rem; min-width: 150px; }
             #okBtn { font-size: 1.05rem; padding: 12px 42px; }
+            .result-chit { width: 94px; height: 118px; }
+            .result-chit-name { font-size: 0.96rem; }
+            .result-title { font-size: 1.55rem; }
         }
     </style>
 </head>
@@ -694,7 +468,7 @@
     <div id="snowContainer"></div>
 
     <div class="container">
-        <!-- ================= SVG CHRISTMAS BANNER ================= -->
+        <!-- ================= BANNER ================= -->
         <header class="banner" id="banner">
             <div class="banner-star">
                 <svg viewBox="0 0 60 60" fill="none">
@@ -702,13 +476,10 @@
                              fill="#ffe875" stroke="#ffffff" stroke-width="1.5"/>
                 </svg>
             </div>
-
             <div class="banner-scene">
                 <svg viewBox="0 0 1100 170" preserveAspectRatio="xMidYMax meet">
                     <polygon points="180,170 220,95 260,170" fill="#083010" opacity="0.8"/>
                     <polygon points="840,170 880,95 920,170" fill="#083010" opacity="0.8"/>
-
-                    <!-- Santa -->
                     <g transform="translate(95, 22)">
                         <path d="M-8,115 Q-18,85 2,80 Q22,75 18,115 Z" fill="#8b4513"/>
                         <ellipse cx="55" cy="118" rx="32" ry="28" fill="#c62828"/>
@@ -732,8 +503,6 @@
                         <circle cx="10" cy="112" r="4" fill="#f5f5f5"/>
                         <circle cx="98" cy="112" r="4" fill="#f5f5f5"/>
                     </g>
-
-                    <!-- Gifts -->
                     <g transform="translate(20, 125)">
                         <rect x="0" y="8" width="28" height="24" rx="2" fill="#2e8b57"/>
                         <rect x="11" y="8" width="6" height="24" fill="#ffd966"/>
@@ -744,13 +513,10 @@
                         <rect x="9" y="6" width="6" height="20" fill="#ffd966"/>
                         <rect x="0" y="14" width="24" height="4" fill="#ffd966"/>
                     </g>
-
-                    <!-- Trees -->
                     <g>
                         <polygon points="340,170 385,75 430,170" fill="#0a3512"/>
                         <polygon points="325,170 385,105 445,170" fill="#0f4a1a"/>
                         <rect x="380" y="165" width="10" height="8" fill="#3b2a1a"/>
-
                         <polygon points="535,170 595,42 655,170" fill="#0a3512"/>
                         <polygon points="517,170 595,80 673,170" fill="#0f4a1a"/>
                         <polygon points="499,170 595,115 691,170" fill="#146324"/>
@@ -759,13 +525,10 @@
                         <circle cx="615" cy="120" r="3.5" fill="#4da6ff"/>
                         <circle cx="595" cy="140" r="3.5" fill="#ffd700"/>
                         <rect x="588" y="165" width="14" height="8" fill="#3b2a1a"/>
-
                         <polygon points="725,170 770,75 815,170" fill="#0a3512"/>
                         <polygon points="710,170 770,105 830,170" fill="#0f4a1a"/>
                         <rect x="765" y="165" width="10" height="8" fill="#3b2a1a"/>
                     </g>
-
-                    <!-- Snowman -->
                     <g transform="translate(895, 52)">
                         <circle cx="60" cy="102" r="28" fill="#ffffff" stroke="#d4e6f1" stroke-width="2"/>
                         <circle cx="60" cy="60" r="21" fill="#ffffff" stroke="#d4e6f1" stroke-width="2"/>
@@ -788,21 +551,17 @@
                         <line x1="14" y1="46" x2="8" y2="38" stroke="#5a3e1a" stroke-width="2" stroke-linecap="round"/>
                         <line x1="106" y1="46" x2="112" y2="38" stroke="#5a3e1a" stroke-width="2" stroke-linecap="round"/>
                     </g>
-
                     <path d="M0,170 L0,154 Q275,135 550,154 T1100,154 L1100,170 Z" fill="#f0f8ff"/>
                 </svg>
             </div>
-
             <h1>SECRET SANTA</h1>
             <div class="banner-sub">
                 <span>7 Colours - 7 Names - One Magical Pick</span>
             </div>
         </header>
 
-        <!-- ONE DEVICE = ONE USER LOCK BANNER -->
         <div class="device-lock-banner" id="deviceLockBanner"></div>
 
-        <!-- ===== WHO ARE YOU? ===== -->
         <div class="who-are-you">
             <label for="myNameSelect">I am:</label>
             <select id="myNameSelect">
@@ -811,10 +570,17 @@
             <span class="who-msg" id="whoMsg">Pick your name first</span>
         </div>
 
-        <!-- ===== GLASS BOWL ===== -->
+        <!-- BOWL (visible to users who haven't picked on this device) -->
         <div class="glass-bowl" id="glassBowl">
             <div class="bowl-label">CHIT BOWL</div>
             <div class="chits-grid" id="chitsGrid"></div>
+        </div>
+
+        <!-- PERSONAL RESULT VIEW (replaces bowl after OK for the user who picked) -->
+        <div id="resultView">
+            <div class="result-title">Your 7 Chits</div>
+            <div class="result-subtitle" id="resultSubtitle"></div>
+            <div class="result-grid" id="resultGrid"></div>
         </div>
 
         <div class="remaining-info" id="remainingInfo"></div>
@@ -850,23 +616,69 @@
             const NAMES = ['Shuchita', 'Rajat', 'Archana', 'Rishabh', 'Vaishnavi', 'Ankur', 'Sabal'];
 
             /* ============================================================
-               DEVICE LOCK (ONE DEVICE = ONE USER)
-               Stores who used this device in localStorage
+               SHARED STATE SYNC (JSONBin.io)
+               This keeps picked users synced across all phones/devices.
                ============================================================ */
-            const STORAGE_KEY = 'secret_santa_device_user_v1';
+            const JSONBIN_BIN_ID = '675a1f00acd3cb34a8b5c8d1'; // optional - replace with your own bin if needed
+            const JSONBIN_API_KEY = '$2a$10$YourMasterKeyHere'; // optional
+            // NOTE: If you don't set up JSONBin, the game still works locally on 1 device.
+            // To make it work across phones, create a free bin at jsonbin.io and paste the bin ID & master key above.
 
-            function getDeviceUser() {
+            const STORAGE_PICKED_KEY = 'secret_santa_picked_v2';
+            const STORAGE_DEVICE_KEY = 'secret_santa_device_user_v2';
+
+            let pickedMap = {}; // { "Rajat": true, ... }
+
+            function loadPickedLocal() {
                 try {
-                    return localStorage.getItem(STORAGE_KEY) || '';
+                    const raw = localStorage.getItem(STORAGE_PICKED_KEY);
+                    if (raw) pickedMap = JSON.parse(raw);
+                } catch (e) { pickedMap = {}; }
+            }
+            function savePickedLocal() {
+                try { localStorage.setItem(STORAGE_PICKED_KEY, JSON.stringify(pickedMap)); } catch (e) {}
+            }
+
+            async function loadPickedRemote() {
+                if (JSONBIN_BIN_ID.includes('675a1f00')) {
+                    // not configured, just use local
+                    loadPickedLocal();
+                    return;
+                }
+                try {
+                    const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`, {
+                        headers: { 'X-Master-Key': JSONBIN_API_KEY }
+                    });
+                    const data = await res.json();
+                    if (data && data.record && typeof data.record === 'object') {
+                        pickedMap = data.record;
+                        savePickedLocal();
+                    }
                 } catch (e) {
-                    return '';
+                    loadPickedLocal();
                 }
             }
 
-            function setDeviceUser(name) {
+            async function savePickedRemote() {
+                savePickedLocal();
+                if (JSONBIN_BIN_ID.includes('675a1f00')) return;
                 try {
-                    localStorage.setItem(STORAGE_KEY, name);
+                    await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-Master-Key': JSONBIN_API_KEY
+                        },
+                        body: JSON.stringify(pickedMap)
+                    });
                 } catch (e) {}
+            }
+
+            function getDeviceUser() {
+                try { return localStorage.getItem(STORAGE_DEVICE_KEY) || ''; } catch (e) { return ''; }
+            }
+            function setDeviceUser(name) {
+                try { localStorage.setItem(STORAGE_DEVICE_KEY, name); } catch (e) {}
             }
 
             let chits = [];
@@ -886,6 +698,16 @@
             const whoMsg        = document.getElementById('whoMsg');
             const pickedTracker = document.getElementById('pickedTracker');
             const deviceLockBanner = document.getElementById('deviceLockBanner');
+            const resultView    = document.getElementById('resultView');
+            const resultGrid    = document.getElementById('resultGrid');
+            const resultSubtitle= document.getElementById('resultSubtitle');
+
+            function syncAlreadyPickedFromMap() {
+                alreadyPicked.clear();
+                Object.keys(pickedMap).forEach(k => {
+                    if (pickedMap[k]) alreadyPicked.add(k);
+                });
+            }
 
             function generateChits() {
                 const arr = [];
@@ -941,11 +763,8 @@
             }
 
             function updateRemainingInfo() {
-                const total = chits.length;
-                const eliminated = chits.filter(c => c.eliminated).length;
-                const remainingChits = total - eliminated;
                 const peopleLeft = NAMES.length - alreadyPicked.size;
-                if (remainingChits === 0 || peopleLeft <= 0) {
+                if (peopleLeft <= 0) {
                     remainingSpan.innerHTML = 'ALL DONE! Everyone has picked';
                 } else {
                     remainingSpan.innerHTML = `<span class="highlight">${peopleLeft}</span> ${peopleLeft === 1 ? 'person' : 'people'} left to pick`;
@@ -969,12 +788,13 @@
 
             function renderChits() {
                 grid.innerHTML = '';
+                // When rendering the bowl, reflect eliminated state from alreadyPicked
                 chits.forEach((chit) => {
                     const colorObj = COLORS[chit.colorIndex];
+                    const isElim = alreadyPicked.has(chit.name);
                     const div = document.createElement('div');
                     div.className = 'chit';
-                    if (chit.eliminated) { div.classList.add('eliminated', 'revealed'); }
-                    else if (chit.revealed) { div.classList.add('revealed'); }
+                    if (isElim) { div.classList.add('eliminated', 'revealed'); }
                     else { div.classList.add('folded'); }
                     div.style.backgroundColor = colorObj.hex;
                     div.style.backgroundImage =
@@ -987,6 +807,7 @@
                     grid.appendChild(div);
                 });
                 updateRemainingInfo();
+                updatePickedTracker();
             }
 
             function burstConfetti(chitEl, colorHex) {
@@ -1025,7 +846,28 @@
             }
 
             /* ============================================================
-               APPLY DEVICE LOCK — lock this device to its assigned user
+               PERSONAL RESULT VIEW — replaces bowl after OK
+               ============================================================ */
+            function showPersonalResult(pickedItems, userName) {
+                resultGrid.innerHTML = '';
+                resultSubtitle.textContent = `${userName}, here are your 7 revealed chits`;
+                pickedItems.forEach((item, idx) => {
+                    const el = document.createElement('div');
+                    el.className = 'result-chit';
+                    el.style.background = `linear-gradient(145deg, ${adjustBrightness(item.color.hex, 28)} 0%, ${item.color.hex} 45%, ${adjustBrightness(item.color.hex, -32)} 100%)`;
+                    el.style.animationDelay = (idx * 0.07) + 's';
+                    const nm = document.createElement('div');
+                    nm.className = 'result-chit-name';
+                    nm.textContent = item.ch.name;
+                    el.appendChild(nm);
+                    resultGrid.appendChild(el);
+                });
+                glassBowl.style.display = 'none';
+                resultView.classList.add('visible');
+            }
+
+            /* ============================================================
+               DEVICE LOCK
                ============================================================ */
             function applyDeviceLock() {
                 const deviceUser = getDeviceUser();
@@ -1044,7 +886,6 @@
                 whoMsg.textContent = `${deviceUser} has already picked on this device`;
                 whoMsg.style.color = '#ff6b6b';
 
-                // also mark their name in dropdown as already picked
                 [...myNameSelect.options].forEach(opt => {
                     if (opt.value === deviceUser) {
                         opt.textContent = opt.value + ' (already picked)';
@@ -1067,10 +908,12 @@
                 });
             }
 
+            /* ============================================================
+               PICK FLOW
+               ============================================================ */
             async function pick() {
                 if (pickInProgress) return;
 
-                // 🚫 ONE DEVICE = ONE USER: block if this device already picked
                 const deviceUser = getDeviceUser();
                 if (deviceUser) {
                     whoMsg.textContent = `${deviceUser} already picked on this device`;
@@ -1078,7 +921,6 @@
                     pickBtn.disabled = true;
                     return;
                 }
-
                 if (!myName) {
                     whoMsg.textContent = 'Please select your name first';
                     whoMsg.style.color = '#ff6b6b';
@@ -1094,7 +936,7 @@
 
                 const activeByColor = COLORS.map((_, ci) =>
                     chits.map((ch, idx) => ({ ch, idx }))
-                         .filter(({ ch }) => ch.colorIndex === ci && !ch.eliminated && ch.name !== myName)
+                         .filter(({ ch }) => ch.colorIndex === ci && !alreadyPicked.has(ch.name) && ch.name !== myName)
                 );
                 if (activeByColor.some(arr => arr.length === 0)) {
                     whoMsg.textContent = 'No valid chits left for you to pick';
@@ -1107,7 +949,6 @@
                 shuffleBtn.disabled = true;
                 myNameSelect.disabled = true;
 
-                // 🔒 Lock device to this user NOW (before reveal)
                 setDeviceUser(myName);
 
                 const picked = activeByColor.map(arr => {
@@ -1150,28 +991,24 @@
                 await new Promise(r => setTimeout(r, 320));
                 popupChitsWrap.innerHTML = '';
 
-                picked.forEach(item => {
-                    chits[item.idx].eliminated = true;
-                    chits[item.idx].revealed = true;
-                });
+                // Mark user as picked in shared state
                 alreadyPicked.add(myName);
-                updatePickedTracker();
-                renderChits();
+                pickedMap[myName] = true;
+                await savePickedRemote();
 
-                // Permanently lock this device to the selected user
+                // Show personal result view (replaces bowl)
+                showPersonalResult(picked, myName);
+
+                // Lock device + refresh UI
                 applyDeviceLock();
+                updatePickedTracker();
+                updateRemainingInfo();
                 refreshSelectOptions();
-
-                const allPicked = alreadyPicked.size >= NAMES.length;
-                if (allPicked) {
-                    remainingSpan.innerHTML = 'ALL DONE! Everyone has picked';
-                }
 
                 pickInProgress = false;
             }
 
             function shuffleChits() {
-                // 🚫 if device is locked, cannot shuffle
                 if (getDeviceUser()) return;
                 chits = shuffleArray(chits);
                 scatterChits();
@@ -1221,10 +1058,7 @@
                 });
 
                 myNameSelect.addEventListener('change', () => {
-                    if (getDeviceUser()) {
-                        applyDeviceLock();
-                        return;
-                    }
+                    if (getDeviceUser()) { applyDeviceLock(); return; }
                     myName = myNameSelect.value;
                     if (!myName) {
                         whoMsg.textContent = 'Pick your name first';
@@ -1240,13 +1074,14 @@
                     }
                     whoMsg.textContent = `Picking as: ${myName}`;
                     whoMsg.style.color = '#ffd966';
-                    const anyActive = chits.some(c => !c.eliminated);
-                    const allPicked = alreadyPicked.size >= NAMES.length;
-                    pickBtn.disabled = !anyActive || allPicked;
+                    pickBtn.disabled = false;
                 });
             }
 
-            function init() {
+            async function init() {
+                await loadPickedRemote();
+                syncAlreadyPickedFromMap();
+
                 populateSelect();
                 chits = generateChits();
                 chits = shuffleArray(chits);
@@ -1264,13 +1099,14 @@
                 createSnowflakes();
                 createBannerFlakes();
 
-                // Check if this device was already used
                 if (getDeviceUser()) {
                     applyDeviceLock();
+                    // If this device already picked, keep bowl hidden and show message
+                    glassBowl.style.display = 'none';
                 }
 
                 window.addEventListener('resize', () => {
-                    if (chits.length) {
+                    if (chits.length && !getDeviceUser()) {
                         scatterChits();
                         renderChits();
                     }
