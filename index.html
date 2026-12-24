@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>?? Secret Santa • Christmas Chits ??</title>
+    <title>Secret Santa - Christmas Chits</title>
     <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Quicksand:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -26,15 +26,17 @@
             overflow-x: hidden;
         }
 
+        /* ---------- CSS SNOWFLAKES (no emoji) ---------- */
         .snowflake {
             position: fixed;
-            top: -10px;
-            color: white;
-            font-size: 1.5rem;
-            opacity: 0.7;
-            animation: fall linear infinite;
+            top: -12px;
             pointer-events: none;
             z-index: 0;
+            border-radius: 50%;
+            background: white;
+            box-shadow: 0 0 6px rgba(255,255,255,0.8);
+            animation: fall linear infinite;
+            opacity: 0.75;
         }
         @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
 
@@ -53,7 +55,7 @@
         }
 
         /* ============================================================
-           ATTRACTIVE CHRISTMAS BANNER
+           CHRISTMAS BANNER
            ============================================================ */
         .banner {
             position: relative;
@@ -115,7 +117,7 @@
             z-index: 0;
         }
 
-        /* ---- Santa & Snowman + Trees scene ---- */
+        /* Scene */
         .banner-scene {
             position: absolute;
             bottom: 0;
@@ -145,22 +147,34 @@
             box-shadow: 0 -4px 12px rgba(255,255,255,0.4);
         }
 
-        /* Top star */
+        /* Top star (CSS star) */
         .banner-star {
             position: absolute;
-            top: -22px;
+            top: -18px;
             left: 50%;
             transform: translateX(-50%);
-            font-size: 3.6rem;
-            color: #ffd966;
-            text-shadow: 0 0 18px gold, 0 0 38px #ffb347, 0 0 60px #ff8c00;
-            animation: starPulse 1.8s infinite alternate;
+            width: 54px;
+            height: 54px;
+            background: radial-gradient(circle, #fff7cc 0%, #ffd966 55%, transparent 70%);
+            border-radius: 50%;
+            box-shadow: 0 0 26px 12px rgba(255,215,0,0.75), 0 0 60px 20px rgba(255,165,0,0.5);
             z-index: 5;
-            line-height: 1;
+            animation: starPulse 1.8s infinite alternate;
+        }
+        .banner-star::after {
+            content: "";
+            position: absolute;
+            inset: 14px;
+            background: #fff6d0;
+            clip-path: polygon(
+                50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%,
+                50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%
+            );
+            opacity: 0.95;
         }
         @keyframes starPulse {
-            from { opacity: 0.75; text-shadow: 0 0 12px gold, 0 0 26px #ffb347; transform: translateX(-50%) scale(0.96); }
-            to   { opacity: 1;    text-shadow: 0 0 26px #ffdd44, 0 0 48px #ffaa00, 0 0 80px #ff7b00; transform: translateX(-50%) scale(1.08); }
+            from { opacity: 0.8; transform: translateX(-50%) scale(0.96); }
+            to   { opacity: 1;   transform: translateX(-50%) scale(1.08); }
         }
 
         /* Title */
@@ -170,7 +184,7 @@
             font-family: 'Mountains of Christmas', cursive;
             font-size: 3.6rem;
             color: #fffbe8;
-            margin: 48px 0 0;
+            margin: 50px 0 0;
             letter-spacing: 5px;
             font-weight: 700;
             word-break: break-word;
@@ -207,26 +221,27 @@
             white-space: nowrap;
         }
 
-        /* Animated snowflakes inside banner */
+        /* Banner falling snow dots */
         .banner-flake {
             position: absolute;
-            color: white;
-            font-size: 1.2rem;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: white;
+            box-shadow: 0 0 6px rgba(255,255,255,0.9);
             opacity: 0.8;
             animation: bannerFlakeFall linear infinite;
             z-index: 4;
             pointer-events: none;
         }
         @keyframes bannerFlakeFall {
-            0%   { transform: translateY(-30px) rotate(0deg); opacity: 0; }
+            0%   { transform: translateY(-30px); opacity: 0; }
             10%  { opacity: 0.9; }
             90%  { opacity: 0.9; }
-            100% { transform: translateY(260px) rotate(360deg); opacity: 0; }
+            100% { transform: translateY(260px); opacity: 0; }
         }
 
-        /* ============================================================
-           WHO ARE YOU? SELECTOR
-           ============================================================ */
+        /* ---------- WHO ARE YOU ---------- */
         .who-are-you {
             display: flex;
             align-items: center;
@@ -241,7 +256,6 @@
             box-shadow: 0 6px 0 #0e2b1a, inset 0 0 20px rgba(255,215,0,0.15);
             max-width: 720px;
         }
-
         .who-are-you label {
             color: #f8f0d5;
             font-weight: 700;
@@ -249,7 +263,6 @@
             letter-spacing: 0.6px;
             white-space: nowrap;
         }
-
         #myNameSelect {
             font-family: 'Quicksand', sans-serif;
             font-weight: 700;
@@ -278,9 +291,7 @@
             white-space: nowrap;
         }
 
-        /* ============================================================
-           GLASS BOWL
-           ============================================================ */
+        /* ---------- GLASS BOWL ---------- */
         .glass-bowl {
             position: relative;
             width: 100%;
@@ -302,7 +313,6 @@
             overflow: hidden;
             backdrop-filter: blur(2px);
         }
-
         .glass-bowl::before {
             content: "";
             position: absolute;
@@ -320,7 +330,6 @@
             border: 2px solid rgba(220, 245, 255, 0.75);
             z-index: 5;
         }
-
         .glass-bowl::after {
             content: "";
             position: absolute;
@@ -383,7 +392,6 @@
             transition: filter 0.4s ease, opacity 0.4s ease, box-shadow 0.4s ease;
             overflow: hidden;
         }
-
         .chit::before {
             content: "";
             position: absolute;
@@ -395,20 +403,25 @@
             pointer-events: none;
             z-index: 1;
         }
-
         @keyframes gentleFloat {
             0%   { transform: translateY(0px)   rotate(var(--rot, 0deg)) scale(1); }
             100% { transform: translateY(-6px)  rotate(calc(var(--rot, 0deg) + 1.5deg)) scale(1.01); }
         }
 
+        /* Folded envelope icon as CSS shape */
         .chit.folded::after {
-            content: "??";
+            content: "";
             position: absolute;
-            font-size: 1.5rem;
-            opacity: 0.85;
-            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45));
+            width: 34px;
+            height: 24px;
+            background: #fff8e1;
+            border: 2px solid #8d6e63;
+            border-radius: 4px;
             z-index: 4;
-            transition: opacity 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.35);
+        }
+        .chit.folded::before {
+            z-index: 1;
         }
         .chit.folded {
             background-image:
@@ -435,7 +448,6 @@
             transform: scale(0.7);
             transition: opacity 0.35s ease, transform 0.35s ease;
         }
-
         .chit.revealed .chit-name { opacity: 1; transform: scale(1); }
         .chit.revealed.folded::after,
         .chit.revealed::after { opacity: 0; }
@@ -464,9 +476,7 @@
         }
         .chit.eliminated::after { opacity: 0; }
 
-        /* ============================================================
-           POP-OUT OVERLAY
-           ============================================================ */
+        /* ---------- POPUP OVERLAY ---------- */
         #popupLayer {
             position: fixed;
             inset: 0;
@@ -516,7 +526,6 @@
             transform-origin: center bottom;
             background-blend-mode: overlay;
         }
-
         .popup-chit::before {
             content: "";
             position: absolute;
@@ -527,7 +536,6 @@
             pointer-events: none;
             border-radius: 9px;
         }
-
         @keyframes flyOut {
             0%   { transform: scale(0.2) translateY(360px) rotate(-20deg); opacity: 0; }
             60%  { transform: scale(1.09) translateY(-16px) rotate(3deg); opacity: 1; }
@@ -553,17 +561,18 @@
             transform: scale(0.6);
             transition: opacity 0.4s ease, transform 0.4s ease;
         }
-
         .popup-chit::after {
-            content: "??";
+            content: "";
             position: absolute;
-            font-size: 2.3rem;
-            opacity: 0.9;
-            filter: drop-shadow(0 3px 4px rgba(0,0,0,0.5));
+            width: 52px;
+            height: 38px;
+            background: #fff8e1;
+            border: 2px solid #8d6e63;
+            border-radius: 5px;
             z-index: 4;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.4);
             transition: opacity 0.3s;
         }
-
         .popup-chit.unfolded .popup-name { opacity: 1; transform: scale(1); }
         .popup-chit.unfolded::after { opacity: 0; }
         .popup-chit.unfolded {
@@ -628,7 +637,6 @@
             gap: 25px;
             margin: 25px 0 10px;
         }
-
         button.main-btn {
             background: #b8860b;
             border: none;
@@ -684,9 +692,6 @@
             letter-spacing: 1px;
         }
 
-        /* ============================================================
-           PICKED-BY TRACKER
-           ============================================================ */
         .picked-tracker {
             margin-top: 14px;
             color: #cfe6d4;
@@ -724,7 +729,7 @@
             .banner { height: 210px; }
             .banner-scene { height: 145px; }
             .banner h1 { font-size: 2.9rem; margin-top: 40px; }
-            .banner-star { font-size: 3rem; top: -18px; }
+            .banner-star { width: 44px; height: 44px; top: -14px; }
             .glass-bowl { height: 470px; }
             .popup-chit { width: 132px; height: 164px; }
             .popup-chit .popup-name { font-size: 1.3rem; }
@@ -733,7 +738,7 @@
             .banner { height: 180px; }
             .banner-scene { height: 125px; }
             .banner h1 { font-size: 2.1rem; letter-spacing: 3px; margin-top: 34px; }
-            .banner-star { font-size: 2.4rem; top: -16px; }
+            .banner-star { width: 36px; height: 36px; top: -12px; }
             .banner-sub span { font-size: 0.85rem; }
             .glass-bowl { height: 430px; }
             .chit { width: 82px; height: 100px; padding: 6px 4px; }
@@ -751,91 +756,67 @@
     <div id="snowContainer"></div>
 
     <div class="container">
-        <!-- ================= CHRISTMAS BANNER ================= -->
         <header class="banner" id="banner">
-            <div class="banner-star">?</div>
+            <div class="banner-star"></div>
 
-            <!-- Santa, Snowman, Trees scene -->
             <div class="banner-scene">
                 <svg viewBox="0 0 1100 170" preserveAspectRatio="xMidYMax meet">
-                    <!-- ===== LEFT: SANTA CLAUS ===== -->
+                    <!-- SANTA -->
                     <g transform="translate(110, 18)">
-                        <!-- Santa body / coat -->
                         <ellipse cx="60" cy="118" rx="34" ry="30" fill="#c62828"/>
-                        <!-- coat trim -->
                         <rect x="28" y="108" width="64" height="9" rx="4" fill="#f5f5f5"/>
-                        <!-- belt -->
                         <rect x="30" y="98" width="60" height="8" rx="3" fill="#222"/>
                         <rect x="55" y="96" width="10" height="12" rx="2" fill="#ffd54f"/>
-                        <!-- head -->
                         <circle cx="60" cy="70" r="22" fill="#ffcc99"/>
-                        <!-- beard -->
                         <ellipse cx="60" cy="86" rx="20" ry="16" fill="#f5f5f5"/>
-                        <!-- mustache -->
                         <ellipse cx="60" cy="80" rx="10" ry="4" fill="#f5f5f5"/>
-                        <!-- eyes -->
                         <circle cx="52" cy="68" r="2.2" fill="#222"/>
                         <circle cx="68" cy="68" r="2.2" fill="#222"/>
-                        <!-- cheeks -->
                         <circle cx="48" cy="75" r="3.5" fill="#ff9999" opacity="0.7"/>
                         <circle cx="72" cy="75" r="3.5" fill="#ff9999" opacity="0.7"/>
-                        <!-- hat -->
                         <path d="M36,58 Q60,30 84,58 L84,64 L36,64 Z" fill="#c62828"/>
                         <rect x="34" y="60" width="52" height="7" rx="3" fill="#f5f5f5"/>
                         <circle cx="84" cy="40" r="6" fill="#f5f5f5"/>
-                        <!-- arms -->
                         <line x1="30" y1="100" x2="14" y2="112" stroke="#c62828" stroke-width="7" stroke-linecap="round"/>
                         <line x1="90" y1="100" x2="106" y2="112" stroke="#c62828" stroke-width="7" stroke-linecap="round"/>
                         <circle cx="14" cy="112" r="4" fill="#f5f5f5"/>
                         <circle cx="106" cy="112" r="4" fill="#f5f5f5"/>
-                        <!-- boots -->
                         <ellipse cx="46" cy="146" rx="12" ry="6" fill="#222"/>
                         <ellipse cx="74" cy="146" rx="12" ry="6" fill="#222"/>
                     </g>
 
-                    <!-- ===== CENTER: TREES ===== -->
+                    <!-- TREES -->
                     <g>
-                        <!-- tree 1 -->
                         <polygon points="340,170 385,80 430,170" fill="#0d3b14" opacity="0.95"/>
                         <polygon points="325,170 385,105 445,170" fill="#0f4a18" opacity="0.95"/>
                         <rect x="380" y="165" width="10" height="8" fill="#3b2a1a"/>
-                        <!-- tree 2 (tall) -->
+
                         <polygon points="530,170 590,50 650,170" fill="#0d3b14" opacity="0.95"/>
                         <polygon points="512,170 590,85 668,170" fill="#0f4a18" opacity="0.95"/>
                         <polygon points="494,170 590,120 686,170" fill="#125a1e" opacity="0.95"/>
                         <rect x="583" y="165" width="14" height="8" fill="#3b2a1a"/>
-                        <!-- tree 3 -->
+
                         <polygon points="720,170 765,80 810,170" fill="#0d3b14" opacity="0.95"/>
                         <polygon points="705,170 765,105 825,170" fill="#0f4a18" opacity="0.95"/>
                         <rect x="760" y="165" width="10" height="8" fill="#3b2a1a"/>
                     </g>
 
-                    <!-- ===== RIGHT: SNOWMAN ===== -->
+                    <!-- SNOWMAN -->
                     <g transform="translate(900, 58)">
-                        <!-- bottom ball -->
                         <circle cx="60" cy="100" r="30" fill="#ffffff" stroke="#dfe9f2" stroke-width="2"/>
-                        <!-- middle ball -->
                         <circle cx="60" cy="58" r="22" fill="#ffffff" stroke="#dfe9f2" stroke-width="2"/>
-                        <!-- head -->
                         <circle cx="60" cy="25" r="16" fill="#ffffff" stroke="#dfe9f2" stroke-width="2"/>
-                        <!-- scarf -->
                         <rect x="42" y="40" width="36" height="8" rx="4" fill="#c62828"/>
                         <rect x="70" y="42" width="8" height="22" rx="4" fill="#c62828"/>
-                        <!-- hat -->
                         <rect x="44" y="10" width="32" height="6" rx="3" fill="#222"/>
                         <rect x="52" y="-4" width="16" height="16" fill="#222"/>
-                        <!-- eyes -->
                         <circle cx="54" cy="22" r="2.2" fill="#222"/>
                         <circle cx="66" cy="22" r="2.2" fill="#222"/>
-                        <!-- carrot nose -->
                         <polygon points="60,27 78,30 60,33" fill="#ff8c42"/>
-                        <!-- smile -->
                         <path d="M52,36 Q60,42 68,36" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round"/>
-                        <!-- buttons -->
                         <circle cx="60" cy="56" r="2.6" fill="#222"/>
                         <circle cx="60" cy="68" r="2.6" fill="#222"/>
                         <circle cx="60" cy="80" r="2.6" fill="#222"/>
-                        <!-- arms (twigs) -->
                         <line x1="38" y1="58" x2="14" y2="44" stroke="#5a3e1a" stroke-width="3" stroke-linecap="round"/>
                         <line x1="82" y1="58" x2="106" y2="44" stroke="#5a3e1a" stroke-width="3" stroke-linecap="round"/>
                         <line x1="14" y1="44" x2="8" y2="36" stroke="#5a3e1a" stroke-width="2" stroke-linecap="round"/>
@@ -844,48 +825,42 @@
                 </svg>
             </div>
 
-            <!-- snowy ground -->
             <div class="banner-snow"></div>
-
-            <!-- title -->
             <h1>SECRET SANTA</h1>
             <div class="banner-sub">
-                <span>7 Colours · 7 Names · One Magical Pick</span>
+                <span>7 Colours - 7 Names - One Magical Pick</span>
             </div>
         </header>
-        <!-- ==================================================== -->
 
-        <!-- ===== WHO ARE YOU? ===== -->
         <div class="who-are-you">
-            <label for="myNameSelect">?? I am:</label>
+            <label for="myNameSelect">I am:</label>
             <select id="myNameSelect">
-                <option value="">— select your name —</option>
+                <option value="">-- select your name --</option>
             </select>
-            <span class="who-msg" id="whoMsg">Pick your name first!</span>
+            <span class="who-msg" id="whoMsg">Pick your name first</span>
         </div>
 
         <div class="glass-bowl" id="glassBowl">
-            <div class="bowl-label">? CHIT BOWL ?</div>
+            <div class="bowl-label">CHIT BOWL</div>
             <div class="chits-grid" id="chitsGrid"></div>
         </div>
 
         <div class="remaining-info" id="remainingInfo"></div>
-
         <div class="picked-tracker" id="pickedTracker"></div>
 
         <div class="controls">
-            <button id="shuffleBtn" class="main-btn">?? SHUFFLE CHITS</button>
-            <button id="pickBtn" class="main-btn">?? PICK</button>
+            <button id="shuffleBtn" class="main-btn">SHUFFLE CHITS</button>
+            <button id="pickBtn" class="main-btn">PICK</button>
         </div>
 
         <div class="footer">
-            ? Select your name, then click "PICK" — you can pick only ONCE and never your own name ?
+            Select your name, then click PICK - you can pick only ONCE and never your own name
         </div>
     </div>
 
     <div id="popupLayer">
         <div id="popupChitsWrap"></div>
-        <button id="okBtn">OK ?</button>
+        <button id="okBtn">OK</button>
     </div>
 
     <script>
@@ -975,23 +950,23 @@
                 const remainingChits = total - eliminated;
                 const peopleLeft = NAMES.length - alreadyPicked.size;
                 if (remainingChits === 0 || peopleLeft <= 0) {
-                    remainingSpan.innerHTML = `?? ALL DONE! Everyone has picked ??`;
+                    remainingSpan.innerHTML = 'ALL DONE! Everyone has picked';
                 } else {
-                    remainingSpan.innerHTML = `?? <span class="highlight">${peopleLeft}</span> ${peopleLeft === 1 ? 'person' : 'people'} left to pick`;
+                    remainingSpan.innerHTML = `<span class="highlight">${peopleLeft}</span> ${peopleLeft === 1 ? 'person' : 'people'} left to pick`;
                 }
             }
 
             function updatePickedTracker() {
                 pickedTracker.innerHTML = '';
                 const label = document.createElement('span');
-                label.textContent = '?? Picked already: ';
+                label.textContent = 'Picked already: ';
                 label.style.color = '#d4af37';
                 label.style.fontWeight = '700';
                 pickedTracker.appendChild(label);
                 NAMES.forEach(name => {
                     const chip = document.createElement('span');
                     chip.className = 'chip' + (alreadyPicked.has(name) ? ' done' : '');
-                    chip.textContent = name + (alreadyPicked.has(name) ? ' ?' : '');
+                    chip.textContent = name + (alreadyPicked.has(name) ? ' (done)' : '');
                     pickedTracker.appendChild(chip);
                 });
             }
@@ -1012,7 +987,7 @@
                     nameDiv.className = 'chit-name';
                     nameDiv.textContent = chit.name;
                     div.appendChild(nameDiv);
-                    div.title = `${colorObj.name} – ${chit.name}`;
+                    div.title = `${colorObj.name} - ${chit.name}`;
                     positionChitElement(div, chit);
                     grid.appendChild(div);
                 });
@@ -1070,13 +1045,13 @@
             async function pick() {
                 if (pickInProgress) return;
                 if (!myName) {
-                    whoMsg.textContent = '?? Please select your name first!';
+                    whoMsg.textContent = 'Please select your name first';
                     whoMsg.style.color = '#ff6b6b';
                     myNameSelect.focus();
                     return;
                 }
                 if (alreadyPicked.has(myName)) {
-                    whoMsg.textContent = `? ${myName} has already picked! No repeats allowed.`;
+                    whoMsg.textContent = `${myName} has already picked. No repeats allowed.`;
                     whoMsg.style.color = '#ff6b6b';
                     pickBtn.disabled = true;
                     return;
@@ -1086,7 +1061,7 @@
                          .filter(({ ch }) => ch.colorIndex === ci && !ch.eliminated && ch.name !== myName)
                 );
                 if (activeByColor.some(arr => arr.length === 0)) {
-                    whoMsg.textContent = '?? No valid chits left for you to pick!';
+                    whoMsg.textContent = 'No valid chits left for you to pick';
                     whoMsg.style.color = '#ff6b6b';
                     return;
                 }
@@ -1150,12 +1125,12 @@
 
                 const allPicked = alreadyPicked.size >= NAMES.length;
                 if (allPicked) {
-                    whoMsg.textContent = '?? Everyone has picked! Game over ??';
+                    whoMsg.textContent = 'Everyone has picked. Game over.';
                     whoMsg.style.color = '#ffd966';
                     pickBtn.disabled = true;
                     myNameSelect.disabled = true;
                 } else {
-                    whoMsg.textContent = '?? Next person: select your name';
+                    whoMsg.textContent = 'Next person: select your name';
                     whoMsg.style.color = '#ffd966';
                     pickBtn.disabled = true;
                 }
@@ -1172,15 +1147,16 @@
 
             function createSnowflakes() {
                 const snowContainer = document.getElementById('snowContainer');
-                for (let i = 0; i < 50; i++) {
+                for (let i = 0; i < 45; i++) {
                     const f = document.createElement('div');
                     f.classList.add('snowflake');
-                    f.innerHTML = ['?', '?', '?', '?', '?'][Math.floor(Math.random() * 5)];
+                    const size = 3 + Math.random() * 6;
+                    f.style.width = size + 'px';
+                    f.style.height = size + 'px';
                     f.style.left = Math.random() * 100 + '%';
-                    f.style.animationDuration = (Math.random() * 5 + 5) + 's';
-                    f.style.animationDelay = Math.random() * 5 + 's';
-                    f.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
-                    f.style.opacity = Math.random() * 0.6 + 0.3;
+                    f.style.animationDuration = (6 + Math.random() * 8) + 's';
+                    f.style.animationDelay = (Math.random() * 8) + 's';
+                    f.style.opacity = (0.35 + Math.random() * 0.45);
                     snowContainer.appendChild(f);
                 }
             }
@@ -1188,13 +1164,13 @@
             function createBannerFlakes() {
                 const banner = document.getElementById('banner');
                 if (!banner) return;
-                const flakeChars = ['?', '?', '?', '•', '·'];
                 for (let i = 0; i < 14; i++) {
                     const f = document.createElement('span');
                     f.className = 'banner-flake';
-                    f.textContent = flakeChars[Math.floor(Math.random() * flakeChars.length)];
+                    const size = 3 + Math.random() * 4;
+                    f.style.width = size + 'px';
+                    f.style.height = size + 'px';
                     f.style.left = (Math.random() * 100) + '%';
-                    f.style.fontSize = (0.7 + Math.random() * 1.1) + 'rem';
                     f.style.animationDuration = (4 + Math.random() * 5) + 's';
                     f.style.animationDelay = (Math.random() * 6) + 's';
                     f.style.opacity = (0.4 + Math.random() * 0.5);
@@ -1213,18 +1189,18 @@
                 myNameSelect.addEventListener('change', () => {
                     myName = myNameSelect.value;
                     if (!myName) {
-                        whoMsg.textContent = 'Pick your name first!';
+                        whoMsg.textContent = 'Pick your name first';
                         whoMsg.style.color = '#ffd966';
                         pickBtn.disabled = true;
                         return;
                     }
                     if (alreadyPicked.has(myName)) {
-                        whoMsg.textContent = `? ${myName} has already picked! No repeats allowed.`;
+                        whoMsg.textContent = `${myName} has already picked. No repeats.`;
                         whoMsg.style.color = '#ff6b6b';
                         pickBtn.disabled = true;
                         return;
                     }
-                    whoMsg.textContent = `? Picking as: ${myName}`;
+                    whoMsg.textContent = `Picking as: ${myName}`;
                     whoMsg.style.color = '#ffd966';
                     const anyActive = chits.some(c => !c.eliminated);
                     const allPicked = alreadyPicked.size >= NAMES.length;
