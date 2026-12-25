@@ -645,6 +645,130 @@
 
     <script>
         (function() {
+            /* ============================================================
+               CHRISTMAS LOOPING TUNE (Auto-play + first-tap unlock)
+               Synthesizes a warm "Jingle Bells" melody via Web Audio API
+               ============================================================ */
+            let audioCtx = null;
+            let musicPlaying = false;
+            let musicLoopTimer = null;
+
+            // Note frequencies
+            const NOTE = {
+                E5: 659.25, D5: 587.33, C5: 523.25, B4: 493.88, A4: 440.00,
+                G4: 391.99, F4: 349.23, E4: 329.63
+            };
+
+            // Jingle Bells melody: [freq, durationBeats]
+            const jingleMelody = [
+                [NOTE.E5, 1], [NOTE.E5, 1], [NOTE.E5, 2],
+                [NOTE.E5, 1], [NOTE.E5, 1], [NOTE.E5, 2],
+                [NOTE.E5, 1], [NOTE.G4, 1], [NOTE.C5, 1.5], [NOTE.D5, 0.5],
+                [NOTE.E5, 4],
+
+                [NOTE.F4, 1], [NOTE.F4, 1], [NOTE.F4, 1.5], [NOTE.F4, 0.5],
+                [NOTE.F4, 1], [NOTE.E5, 1], [NOTE.E5, 1], [NOTE.E5, 0.5], [NOTE.E5, 0.5],
+                [NOTE.E5, 1], [NOTE.D5, 1], [NOTE.D5, 1], [NOTE.E5, 1],
+                [NOTE.D5, 2], [NOTE.G4, 2]
+            ];
+
+            function startMusicLoop() {
+                if (musicPlaying) return;
+                try {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContextClass) return;
+                    audioCtx = new AudioContextClass();
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+                    musicPlaying = true;
+                    scheduleJingleLoop();
+                } catch (e) {
+                    console.warn('Audio init failed', e);
+                }
+            }
+
+            function scheduleJingleLoop() {
+                if (!musicPlaying || !audioCtx) return;
+
+                const bpm = 140;
+                const beatSec = 60 / bpm;
+                let time = audioCtx.currentTime + 0.08;
+
+                // Play melody twice (with soft bell-like voices)
+                for (let repeat = 0; repeat < 2; repeat++) {
+                    jingleMelody.forEach(([freq, beats]) => {
+                        const dur = beats * beatSec;
+                        playBellNote(freq, time, dur, 0.16);
+                        time += dur;
+                    });
+                }
+
+                const totalDurationMs = (time - audioCtx.currentTime) * 1000;
+                musicLoopTimer = setTimeout(() => {
+                    scheduleJingleLoop();
+                }, totalDurationMs - 100);
+            }
+
+            function playBellNote(freq, startTime, duration, volume) {
+                if (!audioCtx) return;
+                const osc1 = audioCtx.createOscillator();
+                const osc2 = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc1.type = 'triangle';
+                osc2.type = 'sine';
+                osc1.frequency.setValueAtTime(freq, startTime);
+                osc2.frequency.setValueAtTime(freq * 2, startTime);
+
+                const g2 = audioCtx.createGain();
+                g2.gain.setValueAtTime(0.25, startTime);
+
+                gain.gain.setValueAtTime(0.0001, startTime);
+                gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * 0.92);
+
+                osc1.connect(gain);
+                osc2.connect(g2);
+                g2.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc1.start(startTime);
+                osc2.start(startTime);
+                osc1.stop(startTime + duration);
+                osc2.stop(startTime + duration);
+            }
+
+            // Try autoplay immediately, and attach first-tap unlock for mobile browsers
+            function initAutoMusic() {
+                // Attempt immediate play
+                startMusicLoop();
+
+                // If browser suspended audio, resume on first touch/click/keydown
+                const unlock = () => {
+                    if (audioCtx && audioCtx.state === 'suspended') {
+                        audioCtx.resume().then(() => {
+                            if (!musicPlaying) startMusicLoop();
+                        });
+                    } else if (!musicPlaying) {
+                        startMusicLoop();
+                    }
+                    if (musicPlaying) {
+                        window.removeEventListener('pointerdown', unlock);
+                        window.removeEventListener('touchstart', unlock);
+                        window.removeEventListener('click', unlock);
+                        window.removeEventListener('keydown', unlock);
+                    }
+                };
+                window.addEventListener('pointerdown', unlock, { passive: true });
+                window.addEventListener('touchstart', unlock, { passive: true });
+                window.addEventListener('click', unlock, { passive: true });
+                window.addEventListener('keydown', unlock);
+            }
+
+            /* ============================================================
+               GAME LOGIC
+               ============================================================ */
             const COLORS = [
                 { name: 'Crimson',    hex: '#ff7b89' },
                 { name: 'Evergreen',  hex: '#7bd389' },
@@ -657,48 +781,45 @@
 
             const NAMES = ['Shuchita', 'Rajat', 'Archana', 'Rishabh', 'Vaishnavi', 'Ankur', 'Sabal'];
 
-            /* ============================================================
-               SHARED ONLINE STATE (JSONBin.io)
-               Bin JSON structure: { "picked": { "Name": true, ... } }
-               ============================================================ */
             const JSONBIN_BIN_ID  = '6b2d5b7620bef432c743ae2b';
             const JSONBIN_API_KEY = '$2a$10$4IP3GR9oWSMhYmYSDhqTw.wxeLCi.LRqsCAOOMwmRaOYjM98.Zpwa';
 
-            const STORAGE_PICKED_KEY = 'secret_santa_picked_v6';
             const STORAGE_DEVICE_KEY = 'secret_santa_device_user_v6';
 
-            let pickedMap = {}; // { "Rajat": true }
+            let pickedMap = {};
 
-            function loadPickedLocal() {
-                try {
-                    const raw = localStorage.getItem(STORAGE_PICKED_KEY);
-                    if (raw) pickedMap = JSON.parse(raw);
-                } catch (e) { pickedMap = {}; }
+            function getDeviceUser() {
+                try { return localStorage.getItem(STORAGE_DEVICE_KEY) || ''; } catch (e) { return ''; }
             }
-            function savePickedLocal() {
-                try { localStorage.setItem(STORAGE_PICKED_KEY, JSON.stringify(pickedMap)); } catch (e) {}
+            function setDeviceUser(name) {
+                try {
+                    if (name) localStorage.setItem(STORAGE_DEVICE_KEY, name);
+                    else localStorage.removeItem(STORAGE_DEVICE_KEY);
+                } catch (e) {}
             }
 
             async function loadPickedRemote() {
                 try {
                     const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`, {
-                        headers: { 'X-Master-Key': JSONBIN_API_KEY }
+                        headers: { 'X-Master-Key': JSONBIN_API_KEY },
+                        cache: 'no-store'
                     });
                     const data = await res.json();
                     if (data && data.record && data.record.picked && typeof data.record.picked === 'object') {
                         pickedMap = { ...data.record.picked };
-                        savePickedLocal();
+                        const dev = getDeviceUser();
+                        if (dev && !pickedMap[dev]) {
+                            setDeviceUser('');
+                        }
                         return true;
                     }
                 } catch (e) {
-                    console.warn('JSONBin load failed, using local cache', e);
-                    loadPickedLocal();
+                    console.warn('JSONBin load failed', e);
                 }
                 return false;
             }
 
             async function savePickedRemote() {
-                savePickedLocal();
                 try {
                     await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`, {
                         method: 'PUT',
@@ -711,13 +832,6 @@
                 } catch (e) {
                     console.warn('JSONBin save failed', e);
                 }
-            }
-
-            function getDeviceUser() {
-                try { return localStorage.getItem(STORAGE_DEVICE_KEY) || ''; } catch (e) { return ''; }
-            }
-            function setDeviceUser(name) {
-                try { localStorage.setItem(STORAGE_DEVICE_KEY, name); } catch (e) {}
             }
 
             let chits = [];
@@ -937,7 +1051,14 @@
 
             function applyDeviceLock() {
                 const deviceUser = getDeviceUser();
-                if (!deviceUser) return;
+                if (!deviceUser || !alreadyPicked.has(deviceUser)) {
+                    deviceLockBanner.classList.remove('visible');
+                    myNameSelect.disabled = false;
+                    shuffleBtn.disabled = false;
+                    bowlStage.style.display = '';
+                    resultView.classList.remove('visible');
+                    return;
+                }
 
                 myName = deviceUser;
                 myNameSelect.value = deviceUser;
@@ -974,29 +1095,22 @@
                 });
             }
 
-            /* Check remote state & refresh UI if something changed elsewhere */
             async function pollRemoteSync() {
                 if (pickInProgress || isShuffling) return;
                 const before = alreadyPicked.size;
-                const ok = await loadPickedRemote();
-                if (ok) {
-                    syncAlreadyPickedFromMap();
-                    refreshSelectOptions();
-                    updatePickedTracker();
-                    updateRemainingInfo();
-                    if (alreadyPicked.size !== before && !getDeviceUser()) {
-                        // re-render bowl so newly eliminated names reflect
-                        if (myName) {
-                            renderChits();
-                        } else {
-                            renderChits();
-                        }
-                        // If the currently selected name was just picked by someone else, lock button
-                        if (myName && alreadyPicked.has(myName)) {
-                            whoMsg.textContent = `${myName} has already picked on another device.`;
-                            whoMsg.style.color = '#ff6b6b';
-                            pickBtn.disabled = true;
-                        }
+                await loadPickedRemote();
+                syncAlreadyPickedFromMap();
+                refreshSelectOptions();
+                updatePickedTracker();
+                updateRemainingInfo();
+                applyDeviceLock();
+
+                if (alreadyPicked.size !== before) {
+                    renderChits();
+                    if (myName && alreadyPicked.has(myName)) {
+                        whoMsg.textContent = `${myName} has already picked.`;
+                        whoMsg.style.color = '#ff6b6b';
+                        pickBtn.disabled = true;
                     }
                 }
             }
@@ -1085,7 +1199,6 @@
                     return;
                 }
 
-                // Re-fetch latest state from JSONBin before allowing pick
                 pickInProgress = true;
                 pickBtn.disabled = true;
                 await loadPickedRemote();
@@ -1095,7 +1208,7 @@
                 updateRemainingInfo();
 
                 if (alreadyPicked.has(myName)) {
-                    whoMsg.textContent = `${myName} has already picked on another device.`;
+                    whoMsg.textContent = `${myName} has already picked.`;
                     whoMsg.style.color = '#ff6b6b';
                     pickInProgress = false;
                     pickBtn.disabled = true;
@@ -1219,7 +1332,10 @@
                 });
 
                 myNameSelect.addEventListener('change', () => {
-                    if (getDeviceUser()) { applyDeviceLock(); return; }
+                    if (getDeviceUser() && alreadyPicked.has(getDeviceUser())) {
+                        applyDeviceLock();
+                        return;
+                    }
                     myName = myNameSelect.value;
                     if (!myName) {
                         whoMsg.textContent = 'Pick your name first';
@@ -1242,6 +1358,7 @@
             }
 
             async function init() {
+                initAutoMusic();
                 await loadPickedRemote();
                 syncAlreadyPickedFromMap();
 
@@ -1258,12 +1375,8 @@
                 createSnowflakes();
                 createBannerFlakes();
 
-                if (getDeviceUser()) {
-                    applyDeviceLock();
-                    bowlStage.style.display = 'none';
-                }
+                applyDeviceLock();
 
-                // Auto-sync every 4 seconds + on focus
                 setInterval(pollRemoteSync, 4000);
                 window.addEventListener('focus', pollRemoteSync);
                 document.addEventListener('visibilitychange', () => {
